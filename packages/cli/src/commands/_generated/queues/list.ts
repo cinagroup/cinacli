@@ -29,6 +29,12 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 			description:
 				"Number of queues per page. Takes precedence over the legacy perPage query parameter.",
 		})
+		.option("name", {
+			type: "string",
+			array: true,
+			description:
+				"Filter queues by exact name. Repeat this parameter to match any of the supplied names.",
+		})
 		.option("dry-run", {
 			type: "boolean",
 			description: "Validate and show what would happen without executing",
@@ -55,6 +61,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 				const queryParams: Record<string, unknown> = {
 					page: argv["page"],
 					per_page: argv["per-page"],
+					name: argv["name"],
 				};
 				if (argv.dryRun) {
 					const __cfDryRunAccountId = await resolveAccountIdSilent();

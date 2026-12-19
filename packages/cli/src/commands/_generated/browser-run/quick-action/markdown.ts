@@ -176,7 +176,8 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		})
 		.option("wait-for-timeout", {
 			type: "number",
-			description: "Waits for a specified timeout before continuing.",
+			description:
+				"Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.",
 		})
 		.option("dry-run", {
 			type: "boolean",
@@ -283,7 +284,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 						local: argv.local,
 						persistTo: argv["persist-to"],
 						method: "POST",
-						url: `https://api.cloudflare.com/client/v4/accounts/${__cfDryRunAccountId ?? "<account-id>"}/browser-rendering/markdown`,
+						url: `https://api.cloudflare.com/client/v4/accounts/${__cfDryRunAccountId ?? "<account-id>"}/browser-run/markdown`,
 						pathParams: {},
 						query: queryParams,
 						bodyKind: "json",

@@ -46,11 +46,12 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		.option("ai-bots-migration-opt-out", {
 			type: "boolean",
 			description:
-				"Temporary migration flag tracking zones opted out of AI bots managed-rule updates.",
+				"Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates.",
 		})
 		.option("ai-bots-protection", {
 			type: "string",
-			description: "Enable rule to block AI Scrapers and Crawlers.",
+			description:
+				"Deprecated. Use ai_training, ai_search, and ai_user instead.",
 			choices: ["block", "disabled", "only_on_ad_pages"],
 		})
 		.option("ai-search", {
@@ -77,7 +78,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		.option("cf-robots-variant", {
 			type: "string",
 			description:
-				"Specifies the Robots Access Control License variant to use.",
+				"Deprecated Robots Access Control License variant used for managed robots.txt content.",
 			choices: ["off", "policy_only"],
 		})
 		.option("content-bots-protection", {
@@ -99,8 +100,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		})
 		.option("is-robots-txt-managed", {
 			type: "boolean",
-			description:
-				"Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.",
+			description: "Deprecated. Use bot_preference_sync_enabled instead.",
 		})
 		.option("jsd-api-results-enabled", {
 			type: "boolean",

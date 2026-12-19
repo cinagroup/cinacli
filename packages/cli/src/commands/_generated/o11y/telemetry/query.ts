@@ -57,7 +57,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		.option("granularity", {
 			type: "number",
 			description:
-				"Number of time-series buckets. Only used when view is 'calculations'. Omit to let the system auto-detect an appropriate granularity.",
+				"Time-series bucket size in milliseconds (minimum 1000ms, clamped to at most 2000 buckets for the requested timeframe). Omit to auto-detect (~60 buckets).",
 		})
 		.option("ignore-series", {
 			type: "boolean",
@@ -147,7 +147,7 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 		.option("query-id", {
 			type: "string",
 			description:
-				"Identifier for the query. When parameters are omitted, this ID is used to load a previously saved query's parameters. When providing parameters inline, pass any identifier (e.g. an ad-hoc ID).",
+				"Identifier for the query. Always required, including for ad-hoc queries that provide parameters inline. When parameters are omitted, this ID is used to load a previously saved query's parameters. When providing parameters inline, pass any identifier (e.g. an ad-hoc ID); it is not used to look up a saved query.",
 		})
 		.option("timeframe-from", {
 			type: "number",
@@ -236,7 +236,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					if (argv["query-id"] === undefined) {
 						argv["query-id"] = await promptForRequiredField(
 							"query-id",
-							"Identifier for the query. When parameters are omitted, this ID is used to load a previously saved query's parameters. When providing parameters inline, pass any identifier (e.g. an ad-hoc ID)."
+							"Identifier for the query. Always required, including for ad-hoc queries that provide parameters inline. When parameters are omitted, this ID is used to load a previously saved query's parameters. When providing parameters inline, pass any identifier (e.g. an ad-hoc ID); it is not used to look up a saved query."
 						);
 					}
 					if (argv["timeframe-from"] === undefined) {

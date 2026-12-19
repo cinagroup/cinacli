@@ -65,7 +65,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 						local: argv.local,
 						persistTo: argv["persist-to"],
 						method: "POST",
-						url: `https://api.cloudflare.com/client/v4/accounts/${__cfDryRunAccountId ?? "<account-id>"}/browser-rendering/crawl`,
+						url: `https://api.cloudflare.com/client/v4/accounts/${__cfDryRunAccountId ?? "<account-id>"}/browser-run/crawl`,
 						pathParams: {},
 						query: queryParams,
 						bodyKind: "json",
@@ -101,7 +101,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					requestApi<unknown>(
 						client,
 						"POST",
-						`/accounts/${accountId}/browser-rendering/crawl`,
+						`/accounts/${accountId}/browser-run/crawl`,
 						{ query: queryParams }
 					)
 				);

@@ -39,6 +39,11 @@ function builder(yargs: Argv<CommonYargsOptions>) {
 			description: "The attackerCountry field",
 		})
 		.option("category", { type: "string", description: "The category field" })
+		.option("dataset-attributes", {
+			type: "string",
+			description:
+				'Dataset-specific attributes as a JSON object, at most 16 KiB when serialized. Accepted only for datasets that support event attributes. Provide as a JSON object. Shape: {"<key>": unknown}.',
+		})
 		.option("dataset-id", {
 			type: "string",
 			description: "The datasetId field",
@@ -199,6 +204,10 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 											attacker: argv["attacker"],
 											attackerCountry: argv["attacker-country"],
 											category: argv["category"],
+											datasetAttributes: parseJsonMap(
+												argv["dataset-attributes"],
+												"dataset-attributes"
+											),
 											datasetId: argv["dataset-id"],
 											date: argv["date"],
 											event: argv["event"],
@@ -225,7 +234,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 											targetIndustry: argv["target-industry"],
 											tlp: argv["tlp"],
 										},
-										[["raw", "data"]]
+										[["datasetAttributes"], ["raw", "data"]]
 									),
 					});
 					return;
@@ -257,6 +266,10 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 						attacker: argv["attacker"],
 						attackerCountry: argv["attacker-country"],
 						category: argv["category"],
+						datasetAttributes: parseJsonMap(
+							argv["dataset-attributes"],
+							"dataset-attributes"
+						),
 						datasetId: argv["dataset-id"],
 						date: argv["date"],
 						event: argv["event"],
@@ -280,7 +293,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 						targetIndustry: argv["target-industry"],
 						tlp: argv["tlp"],
 					},
-					[["raw", "data"]]
+					[["datasetAttributes"], ["raw", "data"]]
 				);
 				const result = await withProgress(`Creating`, async () =>
 					client.send(operation, { body: bodyData, account_id: accountId })
