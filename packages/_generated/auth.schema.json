@@ -1,0 +1,1040 @@
+{
+  "auth.capabilities": {
+    "version": 1,
+    "id": "auth.capabilities",
+    "command": "cina auth capabilities",
+    "stage": "M1",
+    "implementation": "generated",
+    "endpoint": "auth",
+    "source": "GET /api/auth/capabilities",
+    "credential": "none",
+    "effect": "read",
+    "retry": "bounded-read",
+    "exportByDefault": true,
+    "zh": "查看当前环境开放的登录方式",
+    "en": "List available sign-in methods and providers",
+    "example": "cina auth capabilities",
+    "positions": [],
+    "preview": [],
+    "sensitive": [],
+    "query": {},
+    "timeoutMs": 15000,
+    "ref": "workers/auth-api/src/capabilities.ts",
+    "commit": "ca3879b5680b2af332fe0aaabb52ef354d162575",
+    "dryRun": true,
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "successSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "auth.capabilities"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "methods": {
+              "type": "object",
+              "properties": {
+                "emailPassword": {
+                  "type": "boolean"
+                },
+                "emailOtp": {
+                  "type": "boolean"
+                },
+                "phoneOtp": {
+                  "type": "boolean"
+                },
+                "passkey": {
+                  "type": "boolean"
+                },
+                "username": {
+                  "type": "boolean"
+                },
+                "anonymous": {
+                  "type": "boolean"
+                },
+                "magicLink": {
+                  "type": "boolean"
+                },
+                "twoFactor": {
+                  "type": "boolean"
+                },
+                "siwe": {
+                  "type": "boolean"
+                },
+                "sso": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            },
+            "oauthProviders": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "type"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "oneTap": {
+              "type": "boolean"
+            },
+            "billing": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "version",
+            "methods",
+            "oauthProviders"
+          ],
+          "additionalProperties": false
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "data",
+        "meta"
+      ],
+      "additionalProperties": false
+    },
+    "dryRunSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "auth.capabilities"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": false
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "dryRun": {
+              "type": "boolean",
+              "const": true
+            },
+            "environment": {
+              "type": "string",
+              "enum": [
+                "test",
+                "sandbox",
+                "staging",
+                "production"
+              ]
+            },
+            "origin": {
+              "type": "string"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "summary": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "effect": {
+              "type": "string",
+              "const": "read"
+            },
+            "credential": {
+              "type": "string",
+              "const": "none"
+            },
+            "permission": {
+              "type": "string"
+            },
+            "requiredScopes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "blocked": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "seekMcp",
+                  "seekProposals",
+                  "tokenInference",
+                  "shopVisibility",
+                  "shopAdminWrites",
+                  "shopSupplierWrites",
+                  "shopKefuWrites",
+                  "shopKefuLive",
+                  "shopAssignments"
+                ]
+              }
+            },
+            "confirmationRequired": {
+              "type": "boolean"
+            },
+            "impact": {
+              "type": "string"
+            },
+            "verifiedOnline": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "required": [
+            "dryRun",
+            "environment",
+            "origin",
+            "source",
+            "parameters",
+            "effect",
+            "credential",
+            "blocked",
+            "confirmationRequired",
+            "verifiedOnline"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "meta",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "auth.discover": {
+    "version": 1,
+    "id": "auth.discover",
+    "command": "cina auth discover",
+    "stage": "M1",
+    "implementation": "generated",
+    "endpoint": "auth",
+    "source": "GET /.well-known/openid-configuration",
+    "credential": "none",
+    "effect": "read",
+    "retry": "bounded-read",
+    "exportByDefault": true,
+    "zh": "查看并校验身份服务的 OIDC 元数据",
+    "en": "Inspect verified OIDC discovery metadata",
+    "example": "cina auth discover",
+    "positions": [],
+    "preview": [],
+    "sensitive": [],
+    "query": {},
+    "timeoutMs": 15000,
+    "ref": "workers/auth-api/src/auth-routing.ts",
+    "commit": "ca3879b5680b2af332fe0aaabb52ef354d162575",
+    "dryRun": true,
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "successSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "auth.discover"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "issuer": {
+              "type": "string",
+              "format": "uri"
+            },
+            "authorization_endpoint": {
+              "type": "string",
+              "format": "uri"
+            },
+            "token_endpoint": {
+              "type": "string",
+              "format": "uri"
+            },
+            "jwks_uri": {
+              "type": "string",
+              "format": "uri"
+            },
+            "userinfo_endpoint": {
+              "type": "string",
+              "format": "uri"
+            },
+            "revocation_endpoint": {
+              "type": "string",
+              "format": "uri"
+            },
+            "id_token_signing_alg_values_supported": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ES256",
+                  "RS256",
+                  "EdDSA",
+                  "Ed25519",
+                  "PS256"
+                ]
+              }
+            },
+            "revocation_endpoint_auth_methods_supported": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "scopes_supported": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "grant_types_supported": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "code_challenge_methods_supported": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "token_endpoint_auth_methods_supported": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "issuer",
+            "authorization_endpoint",
+            "token_endpoint",
+            "jwks_uri",
+            "userinfo_endpoint"
+          ],
+          "additionalProperties": false
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "data",
+        "meta"
+      ],
+      "additionalProperties": false
+    },
+    "dryRunSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "auth.discover"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": false
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "dryRun": {
+              "type": "boolean",
+              "const": true
+            },
+            "environment": {
+              "type": "string",
+              "enum": [
+                "test",
+                "sandbox",
+                "staging",
+                "production"
+              ]
+            },
+            "origin": {
+              "type": "string"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "summary": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "effect": {
+              "type": "string",
+              "const": "read"
+            },
+            "credential": {
+              "type": "string",
+              "const": "none"
+            },
+            "permission": {
+              "type": "string"
+            },
+            "requiredScopes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "blocked": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "seekMcp",
+                  "seekProposals",
+                  "tokenInference",
+                  "shopVisibility",
+                  "shopAdminWrites",
+                  "shopSupplierWrites",
+                  "shopKefuWrites",
+                  "shopKefuLive",
+                  "shopAssignments"
+                ]
+              }
+            },
+            "confirmationRequired": {
+              "type": "boolean"
+            },
+            "impact": {
+              "type": "string"
+            },
+            "verifiedOnline": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "required": [
+            "dryRun",
+            "environment",
+            "origin",
+            "source",
+            "parameters",
+            "effect",
+            "credential",
+            "blocked",
+            "confirmationRequired",
+            "verifiedOnline"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "meta",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "auth.login": {
+    "version": 1,
+    "id": "auth.login",
+    "command": "cina auth login",
+    "stage": "M2",
+    "implementation": "manual",
+    "endpoint": "auth",
+    "source": [
+      "GET /.well-known/openid-configuration",
+      "oidc:authorization_endpoint",
+      "oidc:token_endpoint",
+      "oidc:jwks_uri",
+      "oidc:userinfo_endpoint"
+    ],
+    "credential": "none",
+    "effect": "session",
+    "retry": "never",
+    "exportByDefault": false,
+    "writesCredential": "auth-oidc",
+    "zh": "使用浏览器和 PKCE 登录身份服务",
+    "en": "Sign in via browser and PKCE",
+    "example": "cina auth login",
+    "positions": [],
+    "preview": [],
+    "sensitive": [
+      "email"
+    ],
+    "query": {},
+    "timeoutMs": 300000,
+    "ref": "packages/oauth-provider/src/metadata.ts",
+    "commit": "ca3879b5680b2af332fe0aaabb52ef354d162575",
+    "dryRun": false,
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "email": {
+          "default": false,
+          "type": "boolean"
+        },
+        "offline": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "successSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "auth.login"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "issuer": {
+              "type": "string",
+              "format": "uri"
+            },
+            "sub": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "scopes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "expiresAt": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+            }
+          },
+          "required": [
+            "issuer",
+            "sub",
+            "scopes",
+            "expiresAt"
+          ],
+          "additionalProperties": false
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "data",
+        "meta"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "auth.logout": {
+    "version": 1,
+    "id": "auth.logout",
+    "command": "cina auth logout",
+    "stage": "M2",
+    "implementation": "manual",
+    "endpoint": "auth",
+    "source": [
+      "oidc:revocation_endpoint (optional)",
+      "local:forget"
+    ],
+    "credential": "auth-oidc",
+    "effect": "session",
+    "retry": "never",
+    "exportByDefault": false,
+    "zh": "退出本地身份服务会话，按需申请撤销",
+    "en": "Remove local authorization and optionally revoke it",
+    "example": "cina auth logout --revoke",
+    "positions": [],
+    "preview": [],
+    "sensitive": [],
+    "query": {},
+    "timeoutMs": 15000,
+    "ref": "packages/oauth-provider/src/metadata.ts",
+    "commit": "ca3879b5680b2af332fe0aaabb52ef354d162575",
+    "dryRun": false,
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "revoke": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "successSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "auth.logout"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "localRemoved": {
+              "type": "boolean"
+            },
+            "remoteRevocation": {
+              "type": "string",
+              "enum": [
+                "confirmed",
+                "not-requested",
+                "no-session"
+              ]
+            }
+          },
+          "required": [
+            "localRemoved",
+            "remoteRevocation"
+          ],
+          "additionalProperties": false
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "data",
+        "meta"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "auth.whoami": {
+    "version": 1,
+    "id": "auth.whoami",
+    "command": "cina auth whoami",
+    "stage": "M2",
+    "implementation": "manual",
+    "endpoint": "auth",
+    "source": "oidc:userinfo_endpoint",
+    "credential": "auth-oidc",
+    "effect": "read",
+    "retry": "never",
+    "exportByDefault": false,
+    "requiredScopes": [
+      "openid"
+    ],
+    "zh": "核对当前已授权的用户身份",
+    "en": "Verify the authorized subject using UserInfo",
+    "example": "cina auth whoami",
+    "positions": [],
+    "preview": [],
+    "sensitive": [
+      "email"
+    ],
+    "query": {},
+    "timeoutMs": 15000,
+    "ref": "packages/oauth-provider/src/metadata.ts",
+    "commit": "ca3879b5680b2af332fe0aaabb52ef354d162575",
+    "dryRun": true,
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "email": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "successSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "auth.whoami"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "sub": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "email": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "sub"
+          ],
+          "additionalProperties": false
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "data",
+        "meta"
+      ],
+      "additionalProperties": false
+    },
+    "dryRunSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "auth.whoami"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": false
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "dryRun": {
+              "type": "boolean",
+              "const": true
+            },
+            "environment": {
+              "type": "string",
+              "enum": [
+                "test",
+                "sandbox",
+                "staging",
+                "production"
+              ]
+            },
+            "origin": {
+              "type": "string"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "summary": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "effect": {
+              "type": "string",
+              "const": "read"
+            },
+            "credential": {
+              "type": "string",
+              "const": "auth-oidc"
+            },
+            "permission": {
+              "type": "string"
+            },
+            "requiredScopes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "blocked": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "seekMcp",
+                  "seekProposals",
+                  "tokenInference",
+                  "shopVisibility",
+                  "shopAdminWrites",
+                  "shopSupplierWrites",
+                  "shopKefuWrites",
+                  "shopKefuLive",
+                  "shopAssignments"
+                ]
+              }
+            },
+            "confirmationRequired": {
+              "type": "boolean"
+            },
+            "impact": {
+              "type": "string"
+            },
+            "verifiedOnline": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "required": [
+            "dryRun",
+            "environment",
+            "origin",
+            "source",
+            "parameters",
+            "effect",
+            "credential",
+            "blocked",
+            "confirmationRequired",
+            "verifiedOnline"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "meta",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

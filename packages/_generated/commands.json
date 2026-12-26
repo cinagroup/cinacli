@@ -1,0 +1,2574 @@
+{
+  "version": "0.1.0-alpha.1",
+  "commands": [
+    {
+      "exportByDefault": true,
+      "id": "auth.capabilities",
+      "command": "cina auth capabilities",
+      "stage": "M1",
+      "credential": "none",
+      "effect": "read",
+      "zh": "查看当前环境开放的登录方式",
+      "en": "List available sign-in methods and providers",
+      "example": "cina auth capabilities",
+      "positions": [],
+      "keywords": [
+        "登录",
+        "验证码",
+        "通行密钥"
+      ],
+      "parameters": []
+    },
+    {
+      "exportByDefault": true,
+      "id": "auth.discover",
+      "command": "cina auth discover",
+      "stage": "M1",
+      "credential": "none",
+      "effect": "read",
+      "zh": "查看并校验身份服务的 OIDC 元数据",
+      "en": "Inspect verified OIDC discovery metadata",
+      "example": "cina auth discover",
+      "positions": [],
+      "keywords": [
+        "身份发现",
+        "issuer",
+        "授权服务器"
+      ],
+      "parameters": []
+    },
+    {
+      "exportByDefault": false,
+      "id": "auth.login",
+      "command": "cina auth login",
+      "stage": "M2",
+      "credential": "none",
+      "effect": "session",
+      "zh": "使用浏览器和 PKCE 登录身份服务",
+      "en": "Sign in via browser and PKCE",
+      "example": "cina auth login",
+      "positions": [],
+      "parameters": [
+        "email",
+        "offline"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "auth.logout",
+      "command": "cina auth logout",
+      "stage": "M2",
+      "credential": "auth-oidc",
+      "effect": "session",
+      "zh": "退出本地身份服务会话，按需申请撤销",
+      "en": "Remove local authorization and optionally revoke it",
+      "example": "cina auth logout --revoke",
+      "positions": [],
+      "parameters": [
+        "revoke"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "auth.whoami",
+      "command": "cina auth whoami",
+      "stage": "M2",
+      "credential": "auth-oidc",
+      "effect": "read",
+      "requiredScopes": [
+        "openid"
+      ],
+      "zh": "核对当前已授权的用户身份",
+      "en": "Verify the authorized subject using UserInfo",
+      "example": "cina auth whoami",
+      "positions": [],
+      "parameters": [
+        "email"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "seek.files.list",
+      "command": "cina seek files list",
+      "stage": "M3",
+      "credential": "seek-mcp",
+      "effect": "private-read",
+      "requiredScopes": [
+        "catalog:read",
+        "source:read"
+      ],
+      "featureGates": [
+        "seekMcp"
+      ],
+      "zh": "列出应用文本文件及基线版本",
+      "en": "List app source files at the current commit",
+      "example": "cina seek files list --workspace aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --workpiece 0",
+      "positions": [],
+      "columns": [
+        "path",
+        "bytes"
+      ],
+      "parameters": [
+        "workspace",
+        "workpiece",
+        "cursor"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "seek.files.read",
+      "command": "cina seek files read",
+      "stage": "M3",
+      "credential": "seek-mcp",
+      "effect": "private-read",
+      "requiredScopes": [
+        "catalog:read",
+        "source:read"
+      ],
+      "featureGates": [
+        "seekMcp"
+      ],
+      "zh": "按路径与基线读取指定行的源码",
+      "en": "Read a bounded source range pinned to a commit",
+      "example": "cina seek files read --workspace aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --workpiece 0 --base bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb --path README.md",
+      "positions": [],
+      "parameters": [
+        "workspace",
+        "workpiece",
+        "path",
+        "base",
+        "start-line",
+        "line-count"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "seek.login",
+      "command": "cina seek login",
+      "stage": "M3",
+      "credential": "none",
+      "effect": "session",
+      "featureGates": [
+        "seekMcp"
+      ],
+      "zh": "向试点实例单独申请工作区访问权限",
+      "en": "Authorize access to a Seek MCP deployment",
+      "example": "cina seek login --access source",
+      "positions": [],
+      "parameters": [
+        "access"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "seek.outputs.find",
+      "command": "cina seek outputs find",
+      "stage": "M3",
+      "credential": "seek-mcp",
+      "effect": "read",
+      "requiredScopes": [
+        "catalog:read"
+      ],
+      "featureGates": [
+        "seekMcp"
+      ],
+      "zh": "按应用标题搜索获准的工作区应用",
+      "en": "Find authorized apps by title",
+      "example": "cina seek outputs find --query 笔记",
+      "positions": [],
+      "columns": [
+        "workspaceId",
+        "workpieceId",
+        "title"
+      ],
+      "parameters": [
+        "query",
+        "cursor",
+        "workspace"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "seek.proposals.create",
+      "command": "cina seek proposals create",
+      "stage": "M4",
+      "credential": "seek-mcp",
+      "effect": "proposal",
+      "requiredScopes": [
+        "catalog:read",
+        "source:read",
+        "draft:propose"
+      ],
+      "featureGates": [
+        "seekMcp",
+        "seekProposals"
+      ],
+      "confirmationRequired": true,
+      "zh": "提交现有文本文件的精确替换提案，等待站内审阅",
+      "en": "Propose exact edits for human review",
+      "example": "cina seek proposals create --workspace aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --workpiece 0 --base bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb --request-id 8f707b9a-ac73-484d-91ea-913eead29b90 --file edits.json --profile sandbox --dry-run",
+      "positions": [],
+      "parameters": [
+        "workspace",
+        "workpiece",
+        "base",
+        "request-id",
+        "file"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "seek.proposals.get",
+      "command": "cina seek proposals get",
+      "stage": "M4",
+      "credential": "seek-mcp",
+      "effect": "private-read",
+      "requiredScopes": [
+        "catalog:read",
+        "source:read",
+        "draft:propose"
+      ],
+      "featureGates": [
+        "seekMcp",
+        "seekProposals"
+      ],
+      "zh": "查询同一工作区授权连接提交的提案",
+      "en": "Inspect a proposal on the original connection",
+      "example": "cina seek proposals get 8f707b9a-ac73-484d-91ea-913eead29b90 --workspace aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --workpiece 0",
+      "positions": [
+        "proposal-id"
+      ],
+      "parameters": [
+        "workspace",
+        "workpiece",
+        "proposal-id"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "seek.status",
+      "command": "cina seek status",
+      "stage": "M1",
+      "credential": "none",
+      "effect": "probe",
+      "zh": "诊断站点访问状态和外部 MCP 能力",
+      "en": "Check Access and external MCP availability",
+      "example": "cina seek status",
+      "positions": [],
+      "columns": [
+        "access",
+        "mcp",
+        "reason"
+      ],
+      "keywords": [
+        "工作区",
+        "连接",
+        "诊断"
+      ],
+      "parameters": []
+    },
+    {
+      "exportByDefault": false,
+      "id": "seek.workspaces.list",
+      "command": "cina seek workspaces list",
+      "stage": "M3",
+      "credential": "seek-mcp",
+      "effect": "read",
+      "requiredScopes": [
+        "catalog:read"
+      ],
+      "featureGates": [
+        "seekMcp"
+      ],
+      "zh": "列出当前连接获准的工作区",
+      "en": "List authorized workspaces",
+      "example": "cina seek workspaces list",
+      "positions": [],
+      "columns": [
+        "workspaceId",
+        "title"
+      ],
+      "parameters": [
+        "query",
+        "cursor"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.admins.list",
+      "command": "cina shop admin admins list",
+      "stage": "S1",
+      "credential": "shop-admin",
+      "effect": "private-read",
+      "zh": "后台管理员状态",
+      "en": "Admin account status",
+      "example": "cina shop admin admins list",
+      "positions": [],
+      "columns": [
+        "id",
+        "status"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.agents.list",
+      "command": "cina shop admin agents list",
+      "stage": "S1",
+      "credential": "shop-admin",
+      "effect": "private-read",
+      "zh": "后台客服状态",
+      "en": "Admin support agents",
+      "example": "cina shop admin agents list",
+      "positions": [],
+      "columns": [
+        "id",
+        "online"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.assignments.commit",
+      "command": "cina shop admin assignments commit",
+      "stage": "S3",
+      "credential": "shop-admin",
+      "effect": "mutation",
+      "featureGates": [
+        "shopAssignments"
+      ],
+      "confirmationRequired": true,
+      "interactiveOnly": true,
+      "zh": "确认授予或撤销一张根订单的门店履约权",
+      "en": "Confirm one store grant or revocation",
+      "example": "cina shop admin assignments commit 123 --store 12 --kind grant --operation-id 8f707b9a-ac73-484d-91ea-913eead29b90 --file grant.json --profile sandbox --dry-run",
+      "positions": [
+        "id"
+      ],
+      "parameters": [
+        "id",
+        "store",
+        "file",
+        "kind",
+        "operation-id"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.assignments.receipt",
+      "command": "cina shop admin assignments receipt",
+      "stage": "S3",
+      "credential": "shop-admin",
+      "effect": "private-read",
+      "zh": "凭后台操作编号核对分配回执",
+      "en": "Look up your assignment receipt",
+      "example": "cina shop admin assignments receipt 8f707b9a-ac73-484d-91ea-913eead29b90",
+      "positions": [
+        "operation-id"
+      ],
+      "parameters": [
+        "operation-id"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.assignments.review",
+      "command": "cina shop admin assignments review",
+      "stage": "S3",
+      "credential": "shop-admin",
+      "effect": "private-read",
+      "zh": "核对根订单和授权前驱",
+      "en": "Review the root order and assignment history",
+      "example": "cina shop admin assignments review 123",
+      "positions": [
+        "id"
+      ],
+      "parameters": [
+        "id"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.assignments.stores",
+      "command": "cina shop admin assignments stores",
+      "stage": "S3",
+      "credential": "shop-admin",
+      "effect": "private-read",
+      "zh": "按游标浏览可分配门店",
+      "en": "List eligible fulfillment stores",
+      "example": "cina shop admin assignments stores",
+      "positions": [],
+      "parameters": [
+        "after"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.categories.list",
+      "command": "cina shop admin categories list",
+      "stage": "S1",
+      "credential": "shop-admin",
+      "effect": "private-read",
+      "zh": "后台商品分类",
+      "en": "Admin product categories",
+      "example": "cina shop admin categories list",
+      "positions": [],
+      "parameters": [
+        "parent"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.coupons.list",
+      "command": "cina shop admin coupons list",
+      "stage": "S1",
+      "credential": "shop-admin",
+      "effect": "private-read",
+      "zh": "后台优惠券模板列表",
+      "en": "Admin coupon templates",
+      "example": "cina shop admin coupons list",
+      "positions": [],
+      "columns": [
+        "id",
+        "status",
+        "title",
+        "coupon_price"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.dashboard",
+      "command": "cina shop admin dashboard",
+      "stage": "S1",
+      "credential": "shop-admin",
+      "effect": "private-read",
+      "zh": "后台经营概览",
+      "en": "Admin dashboard",
+      "example": "cina shop admin dashboard",
+      "positions": [],
+      "columns": [
+        "title",
+        "today",
+        "yesterday",
+        "total"
+      ],
+      "parameters": []
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.invoices.list",
+      "command": "cina shop admin invoices list",
+      "stage": "S1",
+      "credential": "shop-admin",
+      "effect": "private-read",
+      "zh": "后台开票状态",
+      "en": "Admin invoice status",
+      "example": "cina shop admin invoices list",
+      "positions": [],
+      "columns": [
+        "id",
+        "order_number",
+        "is_invoice",
+        "invoice_amount"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.ledger.list",
+      "command": "cina shop admin ledger list",
+      "stage": "S1",
+      "credential": "shop-admin",
+      "effect": "private-read",
+      "zh": "后台资金流水摘要",
+      "en": "Admin ledger",
+      "example": "cina shop admin ledger list",
+      "positions": [],
+      "columns": [
+        "id",
+        "pm",
+        "number"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.login",
+      "command": "cina shop admin login",
+      "stage": "S1",
+      "credential": "none",
+      "effect": "session",
+      "zh": "交互登录商城后台",
+      "en": "Sign in to the shop as admin",
+      "example": "cina shop admin login",
+      "positions": [],
+      "parameters": []
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.logout",
+      "command": "cina shop admin logout",
+      "stage": "S1",
+      "credential": "shop-admin",
+      "effect": "session",
+      "zh": "退出商城后台并移除本地凭据",
+      "en": "Sign out and remove the local admin credential",
+      "example": "cina shop admin logout",
+      "positions": [],
+      "parameters": []
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.members.list",
+      "command": "cina shop admin members list",
+      "stage": "S1",
+      "credential": "shop-admin",
+      "effect": "private-read",
+      "zh": "后台会员状态",
+      "en": "Admin membership status",
+      "example": "cina shop admin members list",
+      "positions": [],
+      "columns": [
+        "uid",
+        "status"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.orders.get",
+      "command": "cina shop admin orders get",
+      "stage": "S1",
+      "credential": "shop-admin",
+      "effect": "private-read",
+      "zh": "后台平台订单详情摘要",
+      "en": "Admin order summary",
+      "example": "cina shop admin orders get 12",
+      "positions": [
+        "id"
+      ],
+      "parameters": [
+        "id"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.orders.history",
+      "command": "cina shop admin orders history",
+      "stage": "S1",
+      "credential": "shop-admin",
+      "effect": "private-read",
+      "zh": "后台订单状态历史",
+      "en": "Admin order history",
+      "example": "cina shop admin orders history 12",
+      "positions": [
+        "id"
+      ],
+      "parameters": [
+        "id"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.orders.list",
+      "command": "cina shop admin orders list",
+      "stage": "S1",
+      "credential": "shop-admin",
+      "effect": "private-read",
+      "zh": "后台平台订单列表",
+      "en": "Admin orders",
+      "example": "cina shop admin orders list",
+      "positions": [],
+      "columns": [
+        "id",
+        "order_id",
+        "paid",
+        "status",
+        "pay_price"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.orders.remark",
+      "command": "cina shop admin orders remark",
+      "stage": "S2",
+      "credential": "shop-admin",
+      "effect": "mutation",
+      "featureGates": [
+        "shopAdminWrites"
+      ],
+      "confirmationRequired": true,
+      "zh": "按内部订单 ID 保存备注，正文从文件或管道输入",
+      "en": "Save a remark by internal order ID from a file or stdin",
+      "example": "cina shop admin orders remark 12 --input - --profile sandbox --dry-run",
+      "positions": [
+        "id"
+      ],
+      "parameters": [
+        "id",
+        "input"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.products.get",
+      "command": "cina shop admin products get",
+      "stage": "S1",
+      "credential": "shop-admin",
+      "effect": "private-read",
+      "zh": "后台商品和规格摘要",
+      "en": "Admin product summary",
+      "example": "cina shop admin products get 12",
+      "positions": [
+        "id"
+      ],
+      "parameters": [
+        "id"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.products.list",
+      "command": "cina shop admin products list",
+      "stage": "S1",
+      "credential": "shop-admin",
+      "effect": "private-read",
+      "zh": "后台平台商品和上下架状态",
+      "en": "Admin product catalog",
+      "example": "cina shop admin products list",
+      "positions": [],
+      "columns": [
+        "id",
+        "store_name",
+        "price",
+        "is_show",
+        "stock"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.products.set-visibility",
+      "command": "cina shop admin products set-visibility",
+      "stage": "S2",
+      "credential": "shop-admin",
+      "effect": "mutation",
+      "featureGates": [
+        "shopAdminWrites"
+      ],
+      "confirmationRequired": true,
+      "zh": "变更单件商品上下架状态，可能影响购物车",
+      "en": "Set visibility for one product, may affect carts",
+      "example": "cina shop admin products set-visibility 12 --visible false --profile sandbox --dry-run",
+      "positions": [
+        "id"
+      ],
+      "parameters": [
+        "id",
+        "visible",
+        "confirm-product"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.refunds.get",
+      "command": "cina shop admin refunds get",
+      "stage": "S1",
+      "credential": "shop-admin",
+      "effect": "private-read",
+      "zh": "后台售后单详情摘要",
+      "en": "Admin refund summary",
+      "example": "cina shop admin refunds get 12",
+      "positions": [
+        "id"
+      ],
+      "parameters": [
+        "id"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.refunds.list",
+      "command": "cina shop admin refunds list",
+      "stage": "S1",
+      "credential": "shop-admin",
+      "effect": "private-read",
+      "zh": "后台售后队列",
+      "en": "Admin refund queue",
+      "example": "cina shop admin refunds list --limit 20",
+      "positions": [],
+      "columns": [
+        "id",
+        "orderId",
+        "refundType",
+        "refundPrice"
+      ],
+      "parameters": [
+        "limit",
+        "before",
+        "status"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.reviews.list",
+      "command": "cina shop admin reviews list",
+      "stage": "S1",
+      "credential": "shop-admin",
+      "effect": "private-read",
+      "zh": "后台商品评价状态",
+      "en": "Admin review status",
+      "example": "cina shop admin reviews list",
+      "positions": [],
+      "columns": [
+        "id",
+        "product_id",
+        "is_reply"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.roles.list",
+      "command": "cina shop admin roles list",
+      "stage": "S1",
+      "credential": "shop-admin",
+      "effect": "private-read",
+      "zh": "后台角色目录",
+      "en": "Admin roles",
+      "example": "cina shop admin roles list",
+      "positions": [],
+      "columns": [
+        "id",
+        "role_name",
+        "status"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.stores.list",
+      "command": "cina shop admin stores list",
+      "stage": "S1",
+      "credential": "shop-admin",
+      "effect": "private-read",
+      "zh": "后台门店目录",
+      "en": "Admin store directory",
+      "example": "cina shop admin stores list",
+      "positions": [],
+      "columns": [
+        "id",
+        "name",
+        "is_show"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.supplier-orders.list",
+      "command": "cina shop admin supplier-orders list",
+      "stage": "S1",
+      "credential": "shop-admin",
+      "effect": "private-read",
+      "zh": "后台供应商订单列表",
+      "en": "Admin supplier orders",
+      "example": "cina shop admin supplier-orders list",
+      "positions": [],
+      "columns": [
+        "id",
+        "order_id",
+        "paid",
+        "status",
+        "pay_price"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.suppliers.get",
+      "command": "cina shop admin suppliers get",
+      "stage": "S1",
+      "credential": "shop-admin",
+      "effect": "private-read",
+      "zh": "后台供应商资料摘要",
+      "en": "Admin supplier details",
+      "example": "cina shop admin suppliers get 12",
+      "positions": [
+        "id"
+      ],
+      "parameters": [
+        "id"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.suppliers.list",
+      "command": "cina shop admin suppliers list",
+      "stage": "S1",
+      "credential": "shop-admin",
+      "effect": "private-read",
+      "zh": "后台供应商目录",
+      "en": "Admin supplier directory",
+      "example": "cina shop admin suppliers list",
+      "positions": [],
+      "columns": [
+        "id",
+        "supplier_name",
+        "is_show"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.whoami",
+      "command": "cina shop admin whoami",
+      "stage": "S1",
+      "credential": "shop-admin",
+      "effect": "private-read",
+      "zh": "核对当前管理员编号",
+      "en": "Verify administrator identity",
+      "example": "cina shop admin whoami",
+      "positions": [],
+      "columns": [
+        "id"
+      ],
+      "parameters": []
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.admin.withdrawals.list",
+      "command": "cina shop admin withdrawals list",
+      "stage": "S1",
+      "credential": "shop-admin",
+      "effect": "private-read",
+      "zh": "后台提现状态",
+      "en": "Admin withdrawal status",
+      "example": "cina shop admin withdrawals list",
+      "positions": [],
+      "columns": [
+        "id",
+        "status",
+        "gross_amount",
+        "net_amount"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.buyer.cart.list",
+      "command": "cina shop buyer cart list",
+      "stage": "S3",
+      "credential": "shop-user",
+      "effect": "private-read",
+      "zh": "查看本人购物车商品、数量和有效状态",
+      "en": "List items in your own cart",
+      "example": "cina shop buyer cart list",
+      "positions": [],
+      "columns": [
+        "id",
+        "productId",
+        "cartNum",
+        "truePrice",
+        "isValid"
+      ],
+      "parameters": []
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.buyer.orders.get",
+      "command": "cina shop buyer orders get",
+      "stage": "S3",
+      "credential": "shop-user",
+      "effect": "private-read",
+      "zh": "按买家订单号查看本人订单摘要",
+      "en": "Show your order by buyer order number",
+      "example": "cina shop buyer orders get O1001",
+      "positions": [
+        "uni"
+      ],
+      "parameters": [
+        "uni"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.buyer.orders.list",
+      "command": "cina shop buyer orders list",
+      "stage": "S3",
+      "credential": "shop-user",
+      "effect": "private-read",
+      "zh": "查看本人的订单",
+      "en": "List your own orders",
+      "example": "cina shop buyer orders list",
+      "positions": [],
+      "columns": [
+        "orderId",
+        "paid",
+        "status",
+        "payPrice"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.buyer.orders.tracking",
+      "command": "cina shop buyer orders tracking",
+      "stage": "S3",
+      "credential": "shop-user",
+      "effect": "private-read",
+      "zh": "按买家订单号查看物流承运方及轨迹时间",
+      "en": "Check your shipment carrier and event times",
+      "example": "cina shop buyer orders tracking O1001",
+      "positions": [
+        "order-id"
+      ],
+      "parameters": [
+        "order-id"
+      ]
+    },
+    {
+      "exportByDefault": true,
+      "id": "shop.categories.list",
+      "command": "cina shop categories list",
+      "stage": "M1",
+      "credential": "none",
+      "effect": "read",
+      "zh": "浏览公开商品分类树",
+      "en": "Browse the public product category tree",
+      "example": "cina shop categories list",
+      "positions": [],
+      "parameters": []
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.delivery.context",
+      "command": "cina shop delivery context",
+      "stage": "S3",
+      "credential": "shop-user",
+      "effect": "private-read",
+      "zh": "查看配送员身份和可选配送范围",
+      "en": "Inspect delivery context",
+      "example": "cina shop delivery context",
+      "positions": [],
+      "parameters": [
+        "scope-kind",
+        "delivery-id",
+        "store"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.delivery.orders.get",
+      "command": "cina shop delivery orders get",
+      "stage": "S3",
+      "credential": "shop-user",
+      "effect": "private-read",
+      "zh": "按内部 ID 查询本人配送订单",
+      "en": "Delivery order by internal ID",
+      "example": "cina shop delivery orders get 123 --scope-kind store --delivery-id 7 --store 12",
+      "positions": [
+        "id"
+      ],
+      "columns": [
+        "id",
+        "order_id",
+        "paid",
+        "status",
+        "pay_price"
+      ],
+      "parameters": [
+        "scope-kind",
+        "delivery-id",
+        "store",
+        "id"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.delivery.orders.list",
+      "command": "cina shop delivery orders list",
+      "stage": "S3",
+      "credential": "shop-user",
+      "effect": "private-read",
+      "zh": "查询本人配送订单",
+      "en": "List assigned delivery orders",
+      "example": "cina shop delivery orders list --scope-kind store --delivery-id 7 --store 12",
+      "positions": [],
+      "columns": [
+        "id",
+        "order_id",
+        "paid",
+        "status",
+        "pay_price"
+      ],
+      "parameters": [
+        "scope-kind",
+        "delivery-id",
+        "store",
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.delivery.writeoffs.list",
+      "command": "cina shop delivery writeoffs list",
+      "stage": "S3",
+      "credential": "shop-user",
+      "effect": "private-read",
+      "zh": "查询本人负责订单的核销记录",
+      "en": "List writeoffs for a delivery order",
+      "example": "cina shop delivery writeoffs list --scope-kind store --delivery-id 7 --store 12 --order 123",
+      "positions": [],
+      "columns": [
+        "id",
+        "order_cart_id",
+        "writeoff_num",
+        "writeoff_price",
+        "add_time"
+      ],
+      "parameters": [
+        "scope-kind",
+        "delivery-id",
+        "store",
+        "page",
+        "limit",
+        "order"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.kefu.agents.list",
+      "command": "cina shop kefu agents list",
+      "stage": "S1",
+      "credential": "shop-kefu",
+      "effect": "private-read",
+      "zh": "查询可接收转接的客服和绑定 UID",
+      "en": "List available transfer targets",
+      "example": "cina shop kefu agents list",
+      "positions": [],
+      "columns": [
+        "id",
+        "uid",
+        "online"
+      ],
+      "parameters": [
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.kefu.chat.history",
+      "command": "cina shop kefu chat history",
+      "stage": "S1",
+      "credential": "shop-kefu",
+      "effect": "private-read",
+      "zh": "读取指定会话的历史消息摘要",
+      "en": "Read chat history with an optional text projection",
+      "example": "cina shop kefu chat history --uid 42 --peer-type member",
+      "positions": [],
+      "columns": [
+        "id",
+        "uid",
+        "to_uid",
+        "msn_type",
+        "add_time"
+      ],
+      "keywords": [
+        "客服聊天记录",
+        "会话历史"
+      ],
+      "parameters": [
+        "uid",
+        "peer-type",
+        "before",
+        "limit",
+        "include-text"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.kefu.chat.send",
+      "command": "cina shop kefu chat send",
+      "stage": "S2",
+      "credential": "shop-kefu",
+      "effect": "message",
+      "featureGates": [
+        "shopKefuLive"
+      ],
+      "confirmationRequired": true,
+      "interactiveOnly": true,
+      "zh": "向指定会话发送一条纯文本消息",
+      "en": "Send a single text message to one conversation",
+      "example": "cina shop kefu chat send --uid 12 --peer-type member --input - --profile sandbox --dry-run",
+      "positions": [],
+      "parameters": [
+        "uid",
+        "peer-type",
+        "input"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.kefu.chat.watch",
+      "command": "cina shop kefu chat watch",
+      "stage": "S2",
+      "credential": "shop-kefu",
+      "effect": "realtime",
+      "featureGates": [
+        "shopKefuLive"
+      ],
+      "confirmationRequired": true,
+      "interactiveOnly": true,
+      "zh": "进入客服实时会话，可能影响在线与已读状态",
+      "en": "Watch a conversation, may affect presence and read state",
+      "example": "cina shop kefu chat watch --uid 12 --peer-type member --profile sandbox --dry-run",
+      "positions": [],
+      "parameters": [
+        "uid",
+        "peer-type",
+        "include-text"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.kefu.customers.get",
+      "command": "cina shop kefu customers get",
+      "stage": "S1",
+      "credential": "shop-kefu",
+      "effect": "private-read",
+      "zh": "查看获准会员的编号和等级",
+      "en": "Get an assigned member summary",
+      "example": "cina shop kefu customers get 12",
+      "positions": [
+        "uid"
+      ],
+      "parameters": [
+        "uid"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.kefu.login",
+      "command": "cina shop kefu login",
+      "stage": "S1",
+      "credential": "none",
+      "effect": "session",
+      "zh": "交互登录客服",
+      "en": "Sign in to the shop as kefu",
+      "example": "cina shop kefu login",
+      "positions": [],
+      "parameters": []
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.kefu.logout",
+      "command": "cina shop kefu logout",
+      "stage": "S1",
+      "credential": "shop-kefu",
+      "effect": "session",
+      "zh": "退出客服并移除本地凭据",
+      "en": "Sign out and remove the local kefu credential",
+      "example": "cina shop kefu logout",
+      "positions": [],
+      "parameters": []
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.kefu.notifications.get",
+      "command": "cina shop kefu notifications get",
+      "stage": "S1",
+      "credential": "shop-kefu",
+      "effect": "private-read",
+      "zh": "读取单条通知，保留原已读状态",
+      "en": "Read one notification without marking it read",
+      "example": "cina shop kefu notifications get 12",
+      "positions": [
+        "id"
+      ],
+      "parameters": [
+        "id",
+        "include-text"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.kefu.notifications.list",
+      "command": "cina shop kefu notifications list",
+      "stage": "S1",
+      "credential": "shop-kefu",
+      "effect": "private-read",
+      "zh": "查询客服站内通知和未读数",
+      "en": "List inbox notifications and unread count",
+      "example": "cina shop kefu notifications list --unread",
+      "positions": [],
+      "columns": [
+        "id",
+        "title",
+        "look",
+        "add_time"
+      ],
+      "parameters": [
+        "cursor",
+        "limit",
+        "unread"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.kefu.notifications.mark-read",
+      "command": "cina shop kefu notifications mark-read",
+      "stage": "S2",
+      "credential": "shop-kefu",
+      "effect": "mutation",
+      "featureGates": [
+        "shopKefuWrites"
+      ],
+      "confirmationRequired": true,
+      "zh": "标记当前客服的一条通知为已读",
+      "en": "Mark one agent notification read",
+      "example": "cina shop kefu notifications mark-read 12 --profile sandbox --dry-run",
+      "positions": [
+        "id"
+      ],
+      "parameters": [
+        "id"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.kefu.orders.get",
+      "command": "cina shop kefu orders get",
+      "stage": "S1",
+      "credential": "shop-kefu",
+      "effect": "private-read",
+      "zh": "按内部 ID 查看客服订单摘要",
+      "en": "Show a support order by internal ID",
+      "example": "cina shop kefu orders get 12",
+      "positions": [
+        "id"
+      ],
+      "parameters": [
+        "id"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.kefu.orders.list",
+      "command": "cina shop kefu orders list",
+      "stage": "S1",
+      "credential": "shop-kefu",
+      "effect": "private-read",
+      "zh": "查询当前客服获准会员的订单",
+      "en": "List orders for an assigned member",
+      "example": "cina shop kefu orders list 42",
+      "positions": [
+        "uid"
+      ],
+      "columns": [
+        "id",
+        "order_id",
+        "paid",
+        "status",
+        "pay_price"
+      ],
+      "parameters": [
+        "uid",
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.kefu.products.get",
+      "command": "cina shop kefu products get",
+      "stage": "S1",
+      "credential": "shop-kefu",
+      "effect": "private-read",
+      "zh": "查看客服商品卡片",
+      "en": "Show a support product card",
+      "example": "cina shop kefu products get 12",
+      "positions": [
+        "id"
+      ],
+      "parameters": [
+        "id"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.kefu.refunds.get",
+      "command": "cina shop kefu refunds get",
+      "stage": "S1",
+      "credential": "shop-kefu",
+      "effect": "private-read",
+      "zh": "查看客服售后单摘要",
+      "en": "Show a support refund",
+      "example": "cina shop kefu refunds get 12",
+      "positions": [
+        "id"
+      ],
+      "parameters": [
+        "id"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.kefu.refunds.list",
+      "command": "cina shop kefu refunds list",
+      "stage": "S1",
+      "credential": "shop-kefu",
+      "effect": "private-read",
+      "zh": "查询客服可见的售后队列",
+      "en": "List authorized support refunds",
+      "example": "cina shop kefu refunds list",
+      "positions": [],
+      "columns": [
+        "id",
+        "order_id",
+        "refund_type",
+        "refund_price"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.kefu.replies.list",
+      "command": "cina shop kefu replies list",
+      "stage": "S1",
+      "credential": "shop-kefu",
+      "effect": "private-read",
+      "zh": "查询共享或个人快捷话术",
+      "en": "List shared or personal replies",
+      "example": "cina shop kefu replies list --scope personal",
+      "positions": [],
+      "parameters": [
+        "scope",
+        "page",
+        "limit",
+        "include-text"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.kefu.reply-categories.list",
+      "command": "cina shop kefu reply-categories list",
+      "stage": "S1",
+      "credential": "shop-kefu",
+      "effect": "private-read",
+      "zh": "查询快捷话术分类",
+      "en": "List reply categories",
+      "example": "cina shop kefu reply-categories list --scope shared",
+      "positions": [],
+      "parameters": [
+        "scope"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.kefu.sessions.list",
+      "command": "cina shop kefu sessions list",
+      "stage": "S1",
+      "credential": "shop-kefu",
+      "effect": "private-read",
+      "zh": "按会员或访客查看当前客服会话",
+      "en": "List assigned member or visitor conversations",
+      "example": "cina shop kefu sessions list --peer-type member",
+      "positions": [],
+      "columns": [
+        "id",
+        "to_uid",
+        "is_tourist",
+        "mssage_num",
+        "update_time"
+      ],
+      "keywords": [
+        "客服会话列表",
+        "访客接待"
+      ],
+      "parameters": [
+        "peer-type",
+        "cursor",
+        "limit",
+        "include-text"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.kefu.sessions.transfer",
+      "command": "cina shop kefu sessions transfer",
+      "stage": "S2",
+      "credential": "shop-kefu",
+      "effect": "mutation",
+      "featureGates": [
+        "shopKefuWrites"
+      ],
+      "confirmationRequired": true,
+      "zh": "按访客类型将指定会话转给另一名客服",
+      "en": "Transfer one conversation to another support agent by linked UID",
+      "example": "cina shop kefu sessions transfer --uid 42 --peer-type member --to-agent-uid 7 --request-id 8f707b9a-ac73-484d-91ea-913eead29b90 --profile sandbox --dry-run",
+      "positions": [],
+      "parameters": [
+        "uid",
+        "peer-type",
+        "to-agent-uid",
+        "request-id"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.kefu.whoami",
+      "command": "cina shop kefu whoami",
+      "stage": "S1",
+      "credential": "shop-kefu",
+      "effect": "private-read",
+      "zh": "核对客服编号和绑定的会员 UID",
+      "en": "Verify agent ID and linked user UID",
+      "example": "cina shop kefu whoami",
+      "positions": [],
+      "columns": [
+        "id",
+        "uid"
+      ],
+      "parameters": []
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.manager.assignments.commit",
+      "command": "cina shop manager assignments commit",
+      "stage": "S3",
+      "credential": "shop-user",
+      "effect": "mutation",
+      "featureGates": [
+        "shopAssignments"
+      ],
+      "confirmationRequired": true,
+      "interactiveOnly": true,
+      "zh": "确认本店分配单整单快递发货",
+      "en": "Confirm a whole-order express shipment",
+      "example": "cina shop manager assignments commit 123 --store 12 --request-key 19f66c83-88b3-49e4-a4b1-5008a9d7b0cb --file shipment.json --profile sandbox --dry-run",
+      "positions": [
+        "id"
+      ],
+      "parameters": [
+        "id",
+        "store",
+        "file",
+        "request-key"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.manager.assignments.inbox",
+      "command": "cina shop manager assignments inbox",
+      "stage": "S3",
+      "credential": "shop-user",
+      "effect": "private-read",
+      "zh": "查看本店待复核的履约分配",
+      "en": "List pending assignments for this store",
+      "example": "cina shop manager assignments inbox --store 12",
+      "positions": [],
+      "parameters": [
+        "store",
+        "after"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.manager.assignments.receipt",
+      "command": "cina shop manager assignments receipt",
+      "stage": "S3",
+      "credential": "shop-user",
+      "effect": "private-read",
+      "zh": "凭门店请求键核对发货回执",
+      "en": "Look up your shipment receipt",
+      "example": "cina shop manager assignments receipt 19f66c83-88b3-49e4-a4b1-5008a9d7b0cb",
+      "positions": [
+        "request-key"
+      ],
+      "parameters": [
+        "request-key"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.manager.assignments.review",
+      "command": "cina shop manager assignments review",
+      "stage": "S3",
+      "credential": "shop-user",
+      "effect": "private-read",
+      "zh": "复核本店分配单、授权版本与承运商",
+      "en": "Review the store grant and eligible carriers",
+      "example": "cina shop manager assignments review 123 --store 12",
+      "positions": [
+        "id"
+      ],
+      "parameters": [
+        "id",
+        "store"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.manager.context",
+      "command": "cina shop manager context",
+      "stage": "S3",
+      "credential": "shop-user",
+      "effect": "private-read",
+      "zh": "检查门店管理身份和门店范围",
+      "en": "Inspect manager context",
+      "example": "cina shop manager context",
+      "positions": [],
+      "parameters": [
+        "store"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.manager.orders.get",
+      "command": "cina shop manager orders get",
+      "stage": "S3",
+      "credential": "shop-user",
+      "effect": "private-read",
+      "zh": "按业务订单号查看门店订单",
+      "en": "Store order by order number",
+      "example": "cina shop manager orders get O1001 --store 12",
+      "positions": [
+        "id"
+      ],
+      "columns": [
+        "id",
+        "order_id",
+        "paid",
+        "status",
+        "pay_price"
+      ],
+      "parameters": [
+        "store",
+        "id"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.manager.orders.list",
+      "command": "cina shop manager orders list",
+      "stage": "S3",
+      "credential": "shop-user",
+      "effect": "private-read",
+      "zh": "查询指定门店订单",
+      "en": "List orders at one store",
+      "example": "cina shop manager orders list --store 12",
+      "positions": [],
+      "columns": [
+        "id",
+        "order_id",
+        "paid",
+        "status",
+        "pay_price"
+      ],
+      "parameters": [
+        "store",
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.partner.login",
+      "command": "cina shop partner login",
+      "stage": "M2",
+      "credential": "shop-app",
+      "effect": "session",
+      "zh": "使用独立应用凭据登录商城 OutAPI",
+      "en": "Sign in to the shop partner API",
+      "example": "cina shop partner login --profile sandbox",
+      "positions": [],
+      "parameters": []
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.partner.orders.list",
+      "command": "cina shop partner orders list",
+      "stage": "M2",
+      "credential": "shop-out",
+      "effect": "private-read",
+      "permission": "GET /order/list",
+      "zh": "按支付和订单状态查询第三方订单",
+      "en": "List partner orders by payment and order status",
+      "example": "cina shop partner orders list --paid 1",
+      "positions": [],
+      "columns": [
+        "order_id",
+        "paid",
+        "status",
+        "pay_price",
+        "add_time"
+      ],
+      "parameters": [
+        "page",
+        "limit",
+        "paid",
+        "status"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.partner.products.get",
+      "command": "cina shop partner products get",
+      "stage": "M2",
+      "credential": "shop-out",
+      "effect": "read",
+      "permission": "GET /product/{id}",
+      "zh": "核对合作方商品与上下架状态",
+      "en": "Check partner product visibility",
+      "example": "cina shop partner products get 12",
+      "positions": [
+        "id"
+      ],
+      "columns": [
+        "id",
+        "store_name",
+        "price",
+        "is_show",
+        "stock"
+      ],
+      "parameters": [
+        "id"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.partner.products.list",
+      "command": "cina shop partner products list",
+      "stage": "M2",
+      "credential": "shop-out",
+      "effect": "read",
+      "permission": "GET /product/list",
+      "zh": "查询第三方应用有权访问的商品",
+      "en": "List partner products",
+      "example": "cina shop partner products list --page 1",
+      "positions": [],
+      "columns": [
+        "id",
+        "store_name",
+        "price",
+        "is_show",
+        "stock"
+      ],
+      "parameters": [
+        "page",
+        "limit",
+        "keyword",
+        "cate-id",
+        "type"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.partner.products.set-visibility",
+      "command": "cina shop partner products set-visibility",
+      "stage": "M4",
+      "credential": "shop-out",
+      "effect": "mutation",
+      "permission": "PUT /product/set_show/{id}/{is_show}",
+      "featureGates": [
+        "shopVisibility"
+      ],
+      "confirmationRequired": true,
+      "zh": "变更单件商品上下架状态，可能影响购物车",
+      "en": "Set visibility for one product, may affect carts",
+      "example": "cina shop partner products set-visibility 12 --visible false --request-id 8f707b9a-ac73-484d-91ea-913eead29b90 --profile sandbox --dry-run",
+      "positions": [
+        "id"
+      ],
+      "parameters": [
+        "id",
+        "visible",
+        "confirm-product",
+        "request-id"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.partner.refresh",
+      "command": "cina shop partner refresh",
+      "stage": "M2",
+      "credential": "shop-out",
+      "effect": "session",
+      "zh": "显式轮换本地合作方票据，旧票据将失效",
+      "en": "Rotate the stored shop partner token",
+      "example": "cina shop partner refresh --profile sandbox",
+      "positions": [],
+      "parameters": []
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.products.get",
+      "command": "cina shop products get",
+      "stage": "M1",
+      "credential": "none",
+      "effect": "observed-read",
+      "zh": "按商品 ID 查看详情与规格",
+      "en": "Show a storefront product and its variants",
+      "example": "cina shop products get 123",
+      "positions": [
+        "id"
+      ],
+      "columns": [
+        "id",
+        "store_name",
+        "price",
+        "stock"
+      ],
+      "parameters": [
+        "id"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.products.list",
+      "command": "cina shop products list",
+      "stage": "M1",
+      "credential": "none",
+      "effect": "observed-read",
+      "zh": "搜索商城商品与价格",
+      "en": "Search storefront products and prices",
+      "example": "cina shop products list --keyword 扳手 --page 1 --limit 10",
+      "positions": [],
+      "columns": [
+        "id",
+        "store_name",
+        "price",
+        "stock"
+      ],
+      "keywords": [
+        "商品列表",
+        "查询商品",
+        "产品",
+        "货品"
+      ],
+      "parameters": [
+        "keyword",
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.supplier.admins.list",
+      "command": "cina shop supplier admins list",
+      "stage": "S1",
+      "credential": "shop-supplier",
+      "effect": "private-read",
+      "permission": "supplier.admin.view",
+      "zh": "供应商操作员状态",
+      "en": "Supplier account status",
+      "example": "cina shop supplier admins list",
+      "positions": [],
+      "columns": [
+        "id",
+        "status"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.supplier.categories.list",
+      "command": "cina shop supplier categories list",
+      "stage": "S1",
+      "credential": "shop-supplier",
+      "effect": "private-read",
+      "permission": "supplier.product.view",
+      "zh": "供应商商品分类",
+      "en": "Supplier categories",
+      "example": "cina shop supplier categories list",
+      "positions": [],
+      "parameters": [
+        "parent"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.supplier.dashboard",
+      "command": "cina shop supplier dashboard",
+      "stage": "S1",
+      "credential": "shop-supplier",
+      "effect": "private-read",
+      "permission": "supplier.dashboard.view",
+      "zh": "供应商经营汇总",
+      "en": "Supplier dashboard",
+      "example": "cina shop supplier dashboard",
+      "positions": [],
+      "parameters": []
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.supplier.finance.summary",
+      "command": "cina shop supplier finance summary",
+      "stage": "S1",
+      "credential": "shop-supplier",
+      "effect": "private-read",
+      "permission": "supplier.finance.view",
+      "zh": "供应商财务汇总与可用余额",
+      "en": "Supplier financial summary",
+      "example": "cina shop supplier finance summary",
+      "positions": [],
+      "parameters": []
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.supplier.invoices.list",
+      "command": "cina shop supplier invoices list",
+      "stage": "S1",
+      "credential": "shop-supplier",
+      "effect": "private-read",
+      "permission": "supplier.order.view",
+      "zh": "供应商开票状态",
+      "en": "Supplier invoice status",
+      "example": "cina shop supplier invoices list",
+      "positions": [],
+      "columns": [
+        "id",
+        "order_number",
+        "issuance_state",
+        "recorded_amount"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.supplier.ledger.list",
+      "command": "cina shop supplier ledger list",
+      "stage": "S1",
+      "credential": "shop-supplier",
+      "effect": "private-read",
+      "permission": "supplier.finance.view",
+      "zh": "供应商资金流水",
+      "en": "Supplier ledger",
+      "example": "cina shop supplier ledger list",
+      "positions": [],
+      "columns": [
+        "id",
+        "supplier_id",
+        "pm",
+        "number",
+        "status"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.supplier.login",
+      "command": "cina shop supplier login",
+      "stage": "S1",
+      "credential": "none",
+      "effect": "session",
+      "zh": "交互登录供应商",
+      "en": "Sign in to the shop as supplier",
+      "example": "cina shop supplier login",
+      "positions": [],
+      "parameters": []
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.supplier.logout",
+      "command": "cina shop supplier logout",
+      "stage": "S1",
+      "credential": "shop-supplier",
+      "effect": "session",
+      "zh": "退出供应商并移除本地凭据",
+      "en": "Sign out and remove the local supplier credential",
+      "example": "cina shop supplier logout",
+      "positions": [],
+      "parameters": []
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.supplier.menus.list",
+      "command": "cina shop supplier menus list",
+      "stage": "S1",
+      "credential": "shop-supplier",
+      "effect": "private-read",
+      "zh": "查看当前供应商账号的菜单和权限标识",
+      "en": "List menus and permission hints for this supplier account",
+      "example": "cina shop supplier menus list",
+      "positions": [],
+      "columns": [
+        "id",
+        "menu_name",
+        "unique_auth"
+      ],
+      "parameters": []
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.supplier.orders.get",
+      "command": "cina shop supplier orders get",
+      "stage": "S1",
+      "credential": "shop-supplier",
+      "effect": "private-read",
+      "permission": "supplier.order.view",
+      "zh": "供应商订单详情摘要",
+      "en": "Supplier order summary",
+      "example": "cina shop supplier orders get 12",
+      "positions": [
+        "id"
+      ],
+      "parameters": [
+        "id"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.supplier.orders.history",
+      "command": "cina shop supplier orders history",
+      "stage": "S1",
+      "credential": "shop-supplier",
+      "effect": "private-read",
+      "permission": "supplier.order.view",
+      "zh": "供应商订单状态历史",
+      "en": "Supplier order history",
+      "example": "cina shop supplier orders history 12",
+      "positions": [
+        "id"
+      ],
+      "columns": [
+        "id",
+        "changeTime",
+        "changeType"
+      ],
+      "parameters": [
+        "id"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.supplier.orders.list",
+      "command": "cina shop supplier orders list",
+      "stage": "S1",
+      "credential": "shop-supplier",
+      "effect": "private-read",
+      "permission": "supplier.order.view",
+      "zh": "供应商订单列表",
+      "en": "Supplier orders",
+      "example": "cina shop supplier orders list",
+      "positions": [],
+      "columns": [
+        "id",
+        "order_id",
+        "paid",
+        "status",
+        "pay_price"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.supplier.orders.remark",
+      "command": "cina shop supplier orders remark",
+      "stage": "S2",
+      "credential": "shop-supplier",
+      "effect": "mutation",
+      "permission": "supplier.order.manage",
+      "featureGates": [
+        "shopSupplierWrites"
+      ],
+      "confirmationRequired": true,
+      "zh": "按内部订单 ID 保存备注，正文从文件或管道输入",
+      "en": "Save a remark by internal order ID from a file or stdin",
+      "example": "cina shop supplier orders remark 12 --input - --profile sandbox --dry-run",
+      "positions": [
+        "id"
+      ],
+      "parameters": [
+        "id",
+        "input"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.supplier.orders.tracking",
+      "command": "cina shop supplier orders tracking",
+      "stage": "S1",
+      "credential": "shop-supplier",
+      "effect": "private-read",
+      "permission": "supplier.order.view",
+      "zh": "供应商物流承运方和轨迹时间",
+      "en": "Supplier shipment carrier and tracking timestamps",
+      "example": "cina shop supplier orders tracking 12",
+      "positions": [
+        "id"
+      ],
+      "parameters": [
+        "id"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.supplier.products.get",
+      "command": "cina shop supplier products get",
+      "stage": "S1",
+      "credential": "shop-supplier",
+      "effect": "private-read",
+      "permission": "supplier.product.view",
+      "zh": "查看本店商品与规格",
+      "en": "Inspect a supplier product and variants",
+      "example": "cina shop supplier products get 12",
+      "positions": [
+        "id"
+      ],
+      "parameters": [
+        "id"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.supplier.products.list",
+      "command": "cina shop supplier products list",
+      "stage": "S1",
+      "credential": "shop-supplier",
+      "effect": "private-read",
+      "permission": "supplier.product.view",
+      "zh": "供应商商品列表与上下架状态",
+      "en": "Supplier products",
+      "example": "cina shop supplier products list",
+      "positions": [],
+      "columns": [
+        "id",
+        "store_name",
+        "price",
+        "is_show",
+        "stock"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.supplier.products.set-visibility",
+      "command": "cina shop supplier products set-visibility",
+      "stage": "S2",
+      "credential": "shop-supplier",
+      "effect": "mutation",
+      "permission": "supplier.product.manage",
+      "featureGates": [
+        "shopSupplierWrites"
+      ],
+      "confirmationRequired": true,
+      "zh": "变更单件商品上下架状态，可能影响购物车",
+      "en": "Set visibility for one product, may affect carts",
+      "example": "cina shop supplier products set-visibility 12 --visible false --profile sandbox --dry-run",
+      "positions": [
+        "id"
+      ],
+      "parameters": [
+        "id",
+        "visible",
+        "confirm-product"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.supplier.profile.get",
+      "command": "cina shop supplier profile get",
+      "stage": "S1",
+      "credential": "shop-supplier",
+      "effect": "private-read",
+      "permission": "supplier.profile.view",
+      "zh": "供应商店铺资料",
+      "en": "Supplier shop profile",
+      "example": "cina shop supplier profile get",
+      "positions": [],
+      "parameters": []
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.supplier.refunds.get",
+      "command": "cina shop supplier refunds get",
+      "stage": "S1",
+      "credential": "shop-supplier",
+      "effect": "private-read",
+      "permission": "supplier.refund.view",
+      "zh": "供应商售后单详情摘要",
+      "en": "Supplier refund summary",
+      "example": "cina shop supplier refunds get 12",
+      "positions": [
+        "id"
+      ],
+      "parameters": [
+        "id"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.supplier.refunds.list",
+      "command": "cina shop supplier refunds list",
+      "stage": "S1",
+      "credential": "shop-supplier",
+      "effect": "private-read",
+      "permission": "supplier.refund.view",
+      "zh": "供应商售后列表",
+      "en": "Supplier refunds",
+      "example": "cina shop supplier refunds list",
+      "positions": [],
+      "columns": [
+        "id",
+        "refund_order_id",
+        "store_order_id",
+        "order_id",
+        "refund_type",
+        "refund_price"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.supplier.reviews.list",
+      "command": "cina shop supplier reviews list",
+      "stage": "S1",
+      "credential": "shop-supplier",
+      "effect": "private-read",
+      "permission": "supplier.product.view",
+      "zh": "供应商评价状态",
+      "en": "Supplier review status",
+      "example": "cina shop supplier reviews list",
+      "positions": [],
+      "columns": [
+        "id",
+        "product_id",
+        "is_reply"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.supplier.roles.list",
+      "command": "cina shop supplier roles list",
+      "stage": "S1",
+      "credential": "shop-supplier",
+      "effect": "private-read",
+      "permission": "supplier.admin.view",
+      "zh": "供应商角色目录",
+      "en": "Supplier roles",
+      "example": "cina shop supplier roles list",
+      "positions": [],
+      "parameters": []
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.supplier.settlements.list",
+      "command": "cina shop supplier settlements list",
+      "stage": "S1",
+      "credential": "shop-supplier",
+      "effect": "private-read",
+      "permission": "supplier.finance.view",
+      "zh": "供应商结算账单",
+      "en": "Supplier settlements",
+      "example": "cina shop supplier settlements list",
+      "positions": [],
+      "columns": [
+        "period",
+        "income_num",
+        "exp_num",
+        "entry_num",
+        "detail_count"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.supplier.withdrawals.list",
+      "command": "cina shop supplier withdrawals list",
+      "stage": "S1",
+      "credential": "shop-supplier",
+      "effect": "private-read",
+      "permission": "supplier.finance.view",
+      "zh": "供应商提现状态",
+      "en": "Supplier withdrawal status",
+      "example": "cina shop supplier withdrawals list",
+      "positions": [],
+      "columns": [
+        "id",
+        "status",
+        "supplier_id",
+        "pay_status",
+        "extract_price"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.user.login",
+      "command": "cina shop user login",
+      "stage": "S3",
+      "credential": "none",
+      "effect": "session",
+      "zh": "交互登录普通用户",
+      "en": "Sign in to the shop as user",
+      "example": "cina shop user login",
+      "positions": [],
+      "parameters": []
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.user.logout",
+      "command": "cina shop user logout",
+      "stage": "S3",
+      "credential": "shop-user",
+      "effect": "session",
+      "zh": "退出普通用户并移除本地凭据",
+      "en": "Sign out and remove the local user credential",
+      "example": "cina shop user logout",
+      "positions": [],
+      "parameters": []
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.work.context",
+      "command": "cina shop work context",
+      "stage": "S3",
+      "credential": "shop-user",
+      "effect": "private-read",
+      "zh": "检查移动工作台身份和权限",
+      "en": "Inspect work context",
+      "example": "cina shop work context",
+      "positions": [],
+      "parameters": []
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.work.orders.get",
+      "command": "cina shop work orders get",
+      "stage": "S3",
+      "credential": "shop-user",
+      "effect": "private-read",
+      "zh": "按业务订单号查询移动工作台订单",
+      "en": "Mobile workbench order by order number",
+      "example": "cina shop work orders get O1001",
+      "positions": [
+        "id"
+      ],
+      "columns": [
+        "id",
+        "order_id",
+        "paid",
+        "status",
+        "pay_price"
+      ],
+      "parameters": [
+        "id"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.work.orders.list",
+      "command": "cina shop work orders list",
+      "stage": "S3",
+      "credential": "shop-user",
+      "effect": "private-read",
+      "zh": "移动工作台订单列表",
+      "en": "Mobile workbench orders",
+      "example": "cina shop work orders list",
+      "positions": [],
+      "columns": [
+        "id",
+        "order_id",
+        "paid",
+        "status",
+        "pay_price"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.work.products.list",
+      "command": "cina shop work products list",
+      "stage": "S3",
+      "credential": "shop-user",
+      "effect": "private-read",
+      "zh": "移动工作台商品列表",
+      "en": "Mobile workbench products",
+      "example": "cina shop work products list",
+      "positions": [],
+      "columns": [
+        "id",
+        "store_name",
+        "price",
+        "is_show",
+        "stock"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "shop.work.refunds.list",
+      "command": "cina shop work refunds list",
+      "stage": "S3",
+      "credential": "shop-user",
+      "effect": "private-read",
+      "zh": "移动工作台售后队列",
+      "en": "Mobile workbench refunds",
+      "example": "cina shop work refunds list",
+      "positions": [],
+      "columns": [
+        "id",
+        "order_id",
+        "refund_type",
+        "refund_price"
+      ],
+      "parameters": [
+        "page",
+        "limit"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "token.admin.models.list",
+      "command": "cina token admin models list",
+      "stage": "M2",
+      "credential": "token-admin",
+      "effect": "read",
+      "permission": "models.read",
+      "zh": "使用管理密钥查询模型状态和路由数量",
+      "en": "Inspect model status and route counts with an admin key",
+      "example": "cina token admin models list",
+      "positions": [],
+      "columns": [
+        "id",
+        "display_name",
+        "vendor",
+        "routes_count",
+        "active_routes_count",
+        "retired_at"
+      ],
+      "parameters": []
+    },
+    {
+      "exportByDefault": true,
+      "id": "token.catalog.get",
+      "command": "cina token catalog get",
+      "stage": "M1",
+      "credential": "none",
+      "effect": "read",
+      "zh": "按供应商和 slug 获取公开模型详情",
+      "en": "Get a public model by vendor and slug",
+      "example": "cina token catalog get example demo-model",
+      "positions": [
+        "vendor",
+        "slug"
+      ],
+      "columns": [
+        "id",
+        "vendor",
+        "slug",
+        "context_window",
+        "max_tokens"
+      ],
+      "parameters": [
+        "vendor",
+        "slug"
+      ]
+    },
+    {
+      "exportByDefault": true,
+      "id": "token.catalog.list",
+      "command": "cina token catalog list",
+      "stage": "M1",
+      "credential": "none",
+      "effect": "read",
+      "zh": "查询公开模型目录、能力和价格",
+      "en": "List public models, capabilities and prices",
+      "example": "cina token catalog list --route-groups default,free",
+      "positions": [],
+      "columns": [
+        "id",
+        "vendor",
+        "slug",
+        "context_window"
+      ],
+      "keywords": [
+        "查询公开模型",
+        "可用模型",
+        "模型列表",
+        "pricing"
+      ],
+      "parameters": [
+        "route-groups"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "token.chat",
+      "command": "cina token chat",
+      "stage": "M4",
+      "credential": "token-user",
+      "effect": "billable",
+      "featureGates": [
+        "tokenInference"
+      ],
+      "confirmationRequired": true,
+      "zh": "发送一条可能计费的模型推理请求",
+      "en": "Send one potentially billable chat request",
+      "example": "cina token chat --model example/chat --input - --max-tokens 128 --profile sandbox --dry-run",
+      "positions": [],
+      "keywords": [
+        "推理",
+        "对话",
+        "聊天",
+        "计费"
+      ],
+      "parameters": [
+        "model",
+        "input",
+        "max-tokens",
+        "stream",
+        "route-groups"
+      ]
+    },
+    {
+      "exportByDefault": false,
+      "id": "token.me",
+      "command": "cina token me",
+      "stage": "M2",
+      "credential": "token-user",
+      "effect": "read",
+      "zh": "查看工作区预算、钱包余额和剩余额度",
+      "en": "Show workspace budget and wallet balance",
+      "example": "cina token me",
+      "positions": [],
+      "columns": [
+        "workspace_id",
+        "budget_max",
+        "budget_spent",
+        "total_remaining",
+        "billing_currency"
+      ],
+      "keywords": [
+        "余额",
+        "消费",
+        "额度"
+      ],
+      "parameters": []
+    },
+    {
+      "exportByDefault": false,
+      "id": "token.models.list",
+      "command": "cina token models list",
+      "stage": "M2",
+      "credential": "token-user",
+      "effect": "read",
+      "zh": "查看用户可见模型和入口，默认 LLM 及 default,free 分组",
+      "en": "List available models and protocols, default LLM and default,free groups",
+      "example": "cina token models list --kind all",
+      "positions": [],
+      "columns": [
+        "id"
+      ],
+      "parameters": [
+        "kind",
+        "route-groups",
+        "region"
+      ]
+    },
+    {
+      "exportByDefault": true,
+      "id": "token.providers.list",
+      "command": "cina token providers list",
+      "stage": "M1",
+      "credential": "none",
+      "effect": "read",
+      "zh": "查看公开模型供应商及模型数量",
+      "en": "List public providers and model counts",
+      "example": "cina token providers list",
+      "positions": [],
+      "columns": [
+        "id",
+        "display_name",
+        "model_count"
+      ],
+      "parameters": []
+    }
+  ]
+}

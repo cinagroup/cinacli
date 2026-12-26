@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "environment": "sandbox",
+  "endpoints": {
+    "auth": "https://auth.example.com",
+    "seek": "https://seek.example.com",
+    "tokenProxy": "https://gateway.example.com",
+    "tokenAdmin": "https://console.example.com",
+    "shopStore": "https://store.example.com",
+    "shopPartner": "https://partner.example.com",
+    "shopAdmin": "https://admin.example.com",
+    "shopSupplier": "https://supplier.example.com",
+    "shopKefu": "https://support.example.com"
+  },
+  "auth": {
+    "clientId": "registered-public-client-id"
+  },
+  "shop": {
+    "appId": "registered-partner-app-id"
+  },
+  "features": {
+    "seekMcp": false,
+    "seekProposals": false,
+    "tokenInference": false,
+    "shopVisibility": false,
+    "shopAdminWrites": false,
+    "shopSupplierWrites": false,
+    "shopKefuWrites": false,
+    "shopKefuLive": false,
+    "shopAssignments": false
+  }
+}

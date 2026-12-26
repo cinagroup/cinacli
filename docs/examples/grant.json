@@ -1,0 +1,13 @@
+{
+  "format_version": 1,
+  "operation_id": "8f707b9a-ac73-484d-91ea-913eead29b90",
+  "kind": "grant",
+  "order_id": 123,
+  "target_store_id": 12,
+  "expected_head": {
+    "ordinal": 0,
+    "operation_id": null
+  },
+  "expected_order_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "expected_source_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+}

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "environment": {
+      "type": "string",
+      "enum": [
+        "test",
+        "sandbox",
+        "staging",
+        "production"
+      ]
+    },
+    "endpoints": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "enum": [
+          "auth",
+          "seek",
+          "tokenProxy",
+          "tokenAdmin",
+          "shopStore",
+          "shopPartner",
+          "shopAdmin",
+          "shopSupplier",
+          "shopKefu"
+        ]
+      },
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 512,
+        "format": "uri"
+      }
+    },
+    "auth": {
+      "type": "object",
+      "properties": {
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[A-Za-z0-9._:-]+$"
+        }
+      },
+      "required": [
+        "clientId"
+      ],
+      "additionalProperties": false
+    },
+    "shop": {
+      "type": "object",
+      "properties": {
+        "appId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[A-Za-z0-9._:-]+$"
+        },
+        "adminLogin": {
+          "type": "string",
+          "enum": [
+            "password",
+            "sms"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "features": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "enum": [
+          "seekMcp",
+          "seekProposals",
+          "tokenInference",
+          "shopVisibility",
+          "shopAdminWrites",
+          "shopSupplierWrites",
+          "shopKefuWrites",
+          "shopKefuLive",
+          "shopAssignments"
+        ]
+      },
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    }
+  },
+  "required": [
+    "version",
+    "environment",
+    "endpoints"
+  ],
+  "additionalProperties": false
+}

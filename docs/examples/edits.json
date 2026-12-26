@@ -1,0 +1,10 @@
+{
+  "summary": "更新说明文档的标题",
+  "edits": [
+    {
+      "path": "README.md",
+      "oldText": "# Example",
+      "newText": "# Example workspace"
+    }
+  ]
+}

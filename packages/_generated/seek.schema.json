@@ -1,0 +1,2174 @@
+{
+  "seek.files.list": {
+    "version": 1,
+    "id": "seek.files.list",
+    "command": "cina seek files list",
+    "stage": "M3",
+    "implementation": "generated",
+    "endpoint": "seek",
+    "source": "MCP /mcp list_gadget_files",
+    "credential": "seek-mcp",
+    "effect": "private-read",
+    "retry": "never",
+    "exportByDefault": false,
+    "featureGates": [
+      "seekMcp"
+    ],
+    "serverFlags": [
+      "MCP_ENABLED"
+    ],
+    "requiredScopes": [
+      "catalog:read",
+      "source:read"
+    ],
+    "zh": "列出应用文本文件及基线版本",
+    "en": "List app source files at the current commit",
+    "example": "cina seek files list --workspace aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --workpiece 0",
+    "positions": [],
+    "columns": [
+      "path",
+      "bytes"
+    ],
+    "preview": [
+      "workspace",
+      "workpiece"
+    ],
+    "sensitive": [],
+    "query": {
+      "workspace": "workspaceId",
+      "workpiece": "workpieceId",
+      "cursor": "cursor"
+    },
+    "timeoutMs": 15000,
+    "ref": "packages/workshop-mcp/src/contracts.ts",
+    "commit": "3c3f68f67d0ad6454e0942eda3e6eddef2195d15",
+    "dryRun": true,
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "workspace": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "workpiece": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "cursor": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9]\\d{0,6})$"
+        }
+      },
+      "required": [
+        "workspace",
+        "workpiece"
+      ],
+      "additionalProperties": false
+    },
+    "successSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "seek.files.list"
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "path",
+              "bytes"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "data",
+        "meta"
+      ],
+      "additionalProperties": false
+    },
+    "dryRunSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "seek.files.list"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": false
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "dryRun": {
+              "type": "boolean",
+              "const": true
+            },
+            "environment": {
+              "type": "string",
+              "enum": [
+                "test",
+                "sandbox",
+                "staging",
+                "production"
+              ]
+            },
+            "origin": {
+              "type": "string"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "enum": [
+                  "workspace",
+                  "workpiece"
+                ]
+              },
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              }
+            },
+            "summary": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "effect": {
+              "type": "string",
+              "const": "private-read"
+            },
+            "credential": {
+              "type": "string",
+              "const": "seek-mcp"
+            },
+            "permission": {
+              "type": "string"
+            },
+            "requiredScopes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "blocked": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "seekMcp",
+                  "seekProposals",
+                  "tokenInference",
+                  "shopVisibility",
+                  "shopAdminWrites",
+                  "shopSupplierWrites",
+                  "shopKefuWrites",
+                  "shopKefuLive",
+                  "shopAssignments"
+                ]
+              }
+            },
+            "confirmationRequired": {
+              "type": "boolean"
+            },
+            "impact": {
+              "type": "string"
+            },
+            "verifiedOnline": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "required": [
+            "dryRun",
+            "environment",
+            "origin",
+            "source",
+            "parameters",
+            "effect",
+            "credential",
+            "blocked",
+            "confirmationRequired",
+            "verifiedOnline"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "meta",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "seek.files.read": {
+    "version": 1,
+    "id": "seek.files.read",
+    "command": "cina seek files read",
+    "stage": "M3",
+    "implementation": "generated",
+    "endpoint": "seek",
+    "source": "MCP /mcp read_gadget_file",
+    "credential": "seek-mcp",
+    "effect": "private-read",
+    "retry": "never",
+    "exportByDefault": false,
+    "featureGates": [
+      "seekMcp"
+    ],
+    "serverFlags": [
+      "MCP_ENABLED"
+    ],
+    "requiredScopes": [
+      "catalog:read",
+      "source:read"
+    ],
+    "zh": "按路径与基线读取指定行的源码",
+    "en": "Read a bounded source range pinned to a commit",
+    "example": "cina seek files read --workspace aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --workpiece 0 --base bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb --path README.md",
+    "positions": [],
+    "preview": [
+      "workspace",
+      "workpiece",
+      "base"
+    ],
+    "sensitive": [
+      "path"
+    ],
+    "query": {
+      "workspace": "workspaceId",
+      "workpiece": "workpieceId",
+      "path": "path",
+      "base": "baseCommit",
+      "start-line": "startLine",
+      "line-count": "lineCount"
+    },
+    "timeoutMs": 15000,
+    "ref": "packages/workshop-mcp/src/contracts.ts",
+    "commit": "3c3f68f67d0ad6454e0942eda3e6eddef2195d15",
+    "dryRun": true,
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "workspace": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "workpiece": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "base": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "start-line": {
+          "default": 1,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "line-count": {
+          "default": 200,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        }
+      },
+      "required": [
+        "workspace",
+        "workpiece",
+        "path",
+        "base"
+      ],
+      "additionalProperties": false
+    },
+    "successSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "seek.files.read"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "baseCommit": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            },
+            "startLine": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "endLine": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "baseCommit",
+            "path",
+            "startLine",
+            "endLine",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "data",
+        "meta"
+      ],
+      "additionalProperties": false
+    },
+    "dryRunSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "seek.files.read"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": false
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "dryRun": {
+              "type": "boolean",
+              "const": true
+            },
+            "environment": {
+              "type": "string",
+              "enum": [
+                "test",
+                "sandbox",
+                "staging",
+                "production"
+              ]
+            },
+            "origin": {
+              "type": "string"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "enum": [
+                  "workspace",
+                  "workpiece",
+                  "base"
+                ]
+              },
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              }
+            },
+            "summary": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "effect": {
+              "type": "string",
+              "const": "private-read"
+            },
+            "credential": {
+              "type": "string",
+              "const": "seek-mcp"
+            },
+            "permission": {
+              "type": "string"
+            },
+            "requiredScopes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "blocked": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "seekMcp",
+                  "seekProposals",
+                  "tokenInference",
+                  "shopVisibility",
+                  "shopAdminWrites",
+                  "shopSupplierWrites",
+                  "shopKefuWrites",
+                  "shopKefuLive",
+                  "shopAssignments"
+                ]
+              }
+            },
+            "confirmationRequired": {
+              "type": "boolean"
+            },
+            "impact": {
+              "type": "string"
+            },
+            "verifiedOnline": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "required": [
+            "dryRun",
+            "environment",
+            "origin",
+            "source",
+            "parameters",
+            "effect",
+            "credential",
+            "blocked",
+            "confirmationRequired",
+            "verifiedOnline"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "meta",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "seek.login": {
+    "version": 1,
+    "id": "seek.login",
+    "command": "cina seek login",
+    "stage": "M3",
+    "implementation": "manual",
+    "endpoint": "seek",
+    "source": [
+      "GET /.well-known/oauth-authorization-server",
+      "oauth:registration_endpoint",
+      "oauth:authorization_endpoint",
+      "oauth:token_endpoint"
+    ],
+    "credential": "none",
+    "effect": "session",
+    "retry": "never",
+    "exportByDefault": false,
+    "writesCredential": "seek-mcp",
+    "featureGates": [
+      "seekMcp"
+    ],
+    "serverFlags": [
+      "MCP_ENABLED"
+    ],
+    "zh": "向试点实例单独申请工作区访问权限",
+    "en": "Authorize access to a Seek MCP deployment",
+    "example": "cina seek login --access source",
+    "positions": [],
+    "preview": [],
+    "sensitive": [],
+    "query": {},
+    "timeoutMs": 300000,
+    "ref": "packages/workshop-mcp/src/oauth.ts",
+    "commit": "3c3f68f67d0ad6454e0942eda3e6eddef2195d15",
+    "dryRun": false,
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "access": {
+          "default": "catalog",
+          "type": "string",
+          "enum": [
+            "catalog",
+            "source",
+            "propose"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "successSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "seek.login"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "resource": {
+              "type": "string",
+              "format": "uri"
+            },
+            "scopes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "expiresAt": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+            }
+          },
+          "required": [
+            "resource",
+            "scopes",
+            "expiresAt"
+          ],
+          "additionalProperties": false
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "data",
+        "meta"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "seek.outputs.find": {
+    "version": 1,
+    "id": "seek.outputs.find",
+    "command": "cina seek outputs find",
+    "stage": "M3",
+    "implementation": "generated",
+    "endpoint": "seek",
+    "source": "MCP /mcp find_outputs",
+    "credential": "seek-mcp",
+    "effect": "read",
+    "retry": "never",
+    "exportByDefault": false,
+    "featureGates": [
+      "seekMcp"
+    ],
+    "serverFlags": [
+      "MCP_ENABLED"
+    ],
+    "requiredScopes": [
+      "catalog:read"
+    ],
+    "zh": "按应用标题搜索获准的工作区应用",
+    "en": "Find authorized apps by title",
+    "example": "cina seek outputs find --query 笔记",
+    "positions": [],
+    "columns": [
+      "workspaceId",
+      "workpieceId",
+      "title"
+    ],
+    "preview": [],
+    "sensitive": [
+      "query"
+    ],
+    "query": {
+      "workspace": "workspaceId",
+      "query": "query",
+      "cursor": "cursor"
+    },
+    "timeoutMs": 15000,
+    "ref": "packages/workshop-mcp/src/contracts.ts",
+    "commit": "3c3f68f67d0ad6454e0942eda3e6eddef2195d15",
+    "dryRun": true,
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "cursor": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9]\\d{0,6})$"
+        },
+        "workspace": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "successSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "seek.outputs.find"
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "workspaceId": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "title": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "workpieceId": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "type": {
+                "type": "string",
+                "const": "gadget"
+              }
+            },
+            "required": [
+              "workspaceId",
+              "title",
+              "url",
+              "workpieceId",
+              "type"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "data",
+        "meta"
+      ],
+      "additionalProperties": false
+    },
+    "dryRunSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "seek.outputs.find"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": false
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "dryRun": {
+              "type": "boolean",
+              "const": true
+            },
+            "environment": {
+              "type": "string",
+              "enum": [
+                "test",
+                "sandbox",
+                "staging",
+                "production"
+              ]
+            },
+            "origin": {
+              "type": "string"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "summary": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "effect": {
+              "type": "string",
+              "const": "read"
+            },
+            "credential": {
+              "type": "string",
+              "const": "seek-mcp"
+            },
+            "permission": {
+              "type": "string"
+            },
+            "requiredScopes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "blocked": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "seekMcp",
+                  "seekProposals",
+                  "tokenInference",
+                  "shopVisibility",
+                  "shopAdminWrites",
+                  "shopSupplierWrites",
+                  "shopKefuWrites",
+                  "shopKefuLive",
+                  "shopAssignments"
+                ]
+              }
+            },
+            "confirmationRequired": {
+              "type": "boolean"
+            },
+            "impact": {
+              "type": "string"
+            },
+            "verifiedOnline": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "required": [
+            "dryRun",
+            "environment",
+            "origin",
+            "source",
+            "parameters",
+            "effect",
+            "credential",
+            "blocked",
+            "confirmationRequired",
+            "verifiedOnline"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "meta",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "seek.proposals.create": {
+    "version": 1,
+    "id": "seek.proposals.create",
+    "command": "cina seek proposals create",
+    "stage": "M4",
+    "implementation": "manual",
+    "endpoint": "seek",
+    "source": "MCP /mcp propose_gadget_change",
+    "credential": "seek-mcp",
+    "effect": "proposal",
+    "retry": "never",
+    "exportByDefault": false,
+    "idempotency": "requestId",
+    "featureGates": [
+      "seekMcp",
+      "seekProposals"
+    ],
+    "serverFlags": [
+      "MCP_ENABLED",
+      "MCP_PROPOSALS_ENABLED"
+    ],
+    "requiredScopes": [
+      "catalog:read",
+      "source:read",
+      "draft:propose"
+    ],
+    "confirmationRequired": true,
+    "zh": "提交现有文本文件的精确替换提案，等待站内审阅",
+    "en": "Propose exact edits for human review",
+    "example": "cina seek proposals create --workspace aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --workpiece 0 --base bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb --request-id 8f707b9a-ac73-484d-91ea-913eead29b90 --file edits.json --profile sandbox --dry-run",
+    "positions": [],
+    "preview": [
+      "workspace",
+      "workpiece",
+      "base",
+      "request-id"
+    ],
+    "sensitive": [
+      "file"
+    ],
+    "query": {},
+    "timeoutMs": 15000,
+    "ref": "packages/workshop-mcp/src/contracts.ts",
+    "commit": "3c3f68f67d0ad6454e0942eda3e6eddef2195d15",
+    "dryRun": true,
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "workspace": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "workpiece": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "base": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "request-id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "workspace",
+        "workpiece",
+        "base",
+        "request-id",
+        "file"
+      ],
+      "additionalProperties": false
+    },
+    "fileSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "edits": {
+          "minItems": 1,
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              },
+              "oldText": {
+                "type": "string",
+                "minLength": 1
+              },
+              "newText": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path",
+              "oldText",
+              "newText"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "summary",
+        "edits"
+      ],
+      "additionalProperties": false
+    },
+    "successSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "seek.proposals.create"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "proposalId": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "pending_review",
+                "imported",
+                "rejected",
+                "expired",
+                "stale"
+              ]
+            },
+            "changedFiles": {
+              "maxItems": 5,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              }
+            },
+            "reviewUrl": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "required": [
+            "proposalId",
+            "status",
+            "changedFiles",
+            "reviewUrl"
+          ],
+          "additionalProperties": false
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "data",
+        "meta"
+      ],
+      "additionalProperties": false
+    },
+    "dryRunSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "seek.proposals.create"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": false
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "dryRun": {
+              "type": "boolean",
+              "const": true
+            },
+            "environment": {
+              "type": "string",
+              "enum": [
+                "test",
+                "sandbox",
+                "staging",
+                "production"
+              ]
+            },
+            "origin": {
+              "type": "string"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "enum": [
+                  "workspace",
+                  "workpiece",
+                  "base",
+                  "request-id"
+                ]
+              },
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              }
+            },
+            "summary": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "effect": {
+              "type": "string",
+              "const": "proposal"
+            },
+            "credential": {
+              "type": "string",
+              "const": "seek-mcp"
+            },
+            "permission": {
+              "type": "string"
+            },
+            "requiredScopes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "blocked": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "seekMcp",
+                  "seekProposals",
+                  "tokenInference",
+                  "shopVisibility",
+                  "shopAdminWrites",
+                  "shopSupplierWrites",
+                  "shopKefuWrites",
+                  "shopKefuLive",
+                  "shopAssignments"
+                ]
+              }
+            },
+            "confirmationRequired": {
+              "type": "boolean"
+            },
+            "impact": {
+              "type": "string"
+            },
+            "verifiedOnline": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "required": [
+            "dryRun",
+            "environment",
+            "origin",
+            "source",
+            "parameters",
+            "effect",
+            "credential",
+            "blocked",
+            "confirmationRequired",
+            "verifiedOnline"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "meta",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "seek.proposals.get": {
+    "version": 1,
+    "id": "seek.proposals.get",
+    "command": "cina seek proposals get",
+    "stage": "M4",
+    "implementation": "generated",
+    "endpoint": "seek",
+    "source": "MCP /mcp get_proposal",
+    "credential": "seek-mcp",
+    "effect": "private-read",
+    "retry": "never",
+    "exportByDefault": false,
+    "featureGates": [
+      "seekMcp",
+      "seekProposals"
+    ],
+    "serverFlags": [
+      "MCP_ENABLED",
+      "MCP_PROPOSALS_ENABLED"
+    ],
+    "requiredScopes": [
+      "catalog:read",
+      "source:read",
+      "draft:propose"
+    ],
+    "zh": "查询同一工作区授权连接提交的提案",
+    "en": "Inspect a proposal on the original connection",
+    "example": "cina seek proposals get 8f707b9a-ac73-484d-91ea-913eead29b90 --workspace aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa --workpiece 0",
+    "positions": [
+      "proposal-id"
+    ],
+    "preview": [
+      "proposal-id",
+      "workspace",
+      "workpiece"
+    ],
+    "sensitive": [],
+    "query": {
+      "workspace": "workspaceId",
+      "workpiece": "workpieceId",
+      "proposal-id": "proposalId"
+    },
+    "timeoutMs": 15000,
+    "ref": "packages/workshop-mcp/src/contracts.ts",
+    "commit": "3c3f68f67d0ad6454e0942eda3e6eddef2195d15",
+    "dryRun": true,
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "workspace": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "workpiece": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "proposal-id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        }
+      },
+      "required": [
+        "workspace",
+        "workpiece",
+        "proposal-id"
+      ],
+      "additionalProperties": false
+    },
+    "successSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "seek.proposals.get"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "proposalId": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "pending_review",
+                "imported",
+                "rejected",
+                "expired",
+                "stale"
+              ]
+            },
+            "changedFiles": {
+              "maxItems": 5,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              }
+            },
+            "reviewUrl": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "required": [
+            "proposalId",
+            "status",
+            "changedFiles",
+            "reviewUrl"
+          ],
+          "additionalProperties": false
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "data",
+        "meta"
+      ],
+      "additionalProperties": false
+    },
+    "dryRunSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "seek.proposals.get"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": false
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "dryRun": {
+              "type": "boolean",
+              "const": true
+            },
+            "environment": {
+              "type": "string",
+              "enum": [
+                "test",
+                "sandbox",
+                "staging",
+                "production"
+              ]
+            },
+            "origin": {
+              "type": "string"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "enum": [
+                  "proposal-id",
+                  "workspace",
+                  "workpiece"
+                ]
+              },
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              }
+            },
+            "summary": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "effect": {
+              "type": "string",
+              "const": "private-read"
+            },
+            "credential": {
+              "type": "string",
+              "const": "seek-mcp"
+            },
+            "permission": {
+              "type": "string"
+            },
+            "requiredScopes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "blocked": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "seekMcp",
+                  "seekProposals",
+                  "tokenInference",
+                  "shopVisibility",
+                  "shopAdminWrites",
+                  "shopSupplierWrites",
+                  "shopKefuWrites",
+                  "shopKefuLive",
+                  "shopAssignments"
+                ]
+              }
+            },
+            "confirmationRequired": {
+              "type": "boolean"
+            },
+            "impact": {
+              "type": "string"
+            },
+            "verifiedOnline": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "required": [
+            "dryRun",
+            "environment",
+            "origin",
+            "source",
+            "parameters",
+            "effect",
+            "credential",
+            "blocked",
+            "confirmationRequired",
+            "verifiedOnline"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "meta",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "seek.status": {
+    "version": 1,
+    "id": "seek.status",
+    "command": "cina seek status",
+    "stage": "M1",
+    "implementation": "manual",
+    "endpoint": "seek",
+    "source": [
+      "GET /api/session",
+      "GET /.well-known/oauth-protected-resource/mcp"
+    ],
+    "credential": "none",
+    "effect": "probe",
+    "retry": "never",
+    "exportByDefault": false,
+    "zh": "诊断站点访问状态和外部 MCP 能力",
+    "en": "Check Access and external MCP availability",
+    "example": "cina seek status",
+    "positions": [],
+    "columns": [
+      "access",
+      "mcp",
+      "reason"
+    ],
+    "preview": [],
+    "sensitive": [],
+    "query": {},
+    "timeoutMs": 15000,
+    "ref": "packages/workshop-backend/src/access-http.ts",
+    "commit": "5fd9e816c5a11965c1fd11a363e593cb1a5f7f86",
+    "dryRun": true,
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "successSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "seek.status"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "access": {
+              "type": "string"
+            },
+            "mcp": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "access",
+            "mcp",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "data",
+        "meta"
+      ],
+      "additionalProperties": false
+    },
+    "dryRunSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "seek.status"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": false
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "dryRun": {
+              "type": "boolean",
+              "const": true
+            },
+            "environment": {
+              "type": "string",
+              "enum": [
+                "test",
+                "sandbox",
+                "staging",
+                "production"
+              ]
+            },
+            "origin": {
+              "type": "string"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "summary": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "effect": {
+              "type": "string",
+              "const": "probe"
+            },
+            "credential": {
+              "type": "string",
+              "const": "none"
+            },
+            "permission": {
+              "type": "string"
+            },
+            "requiredScopes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "blocked": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "seekMcp",
+                  "seekProposals",
+                  "tokenInference",
+                  "shopVisibility",
+                  "shopAdminWrites",
+                  "shopSupplierWrites",
+                  "shopKefuWrites",
+                  "shopKefuLive",
+                  "shopAssignments"
+                ]
+              }
+            },
+            "confirmationRequired": {
+              "type": "boolean"
+            },
+            "impact": {
+              "type": "string"
+            },
+            "verifiedOnline": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "required": [
+            "dryRun",
+            "environment",
+            "origin",
+            "source",
+            "parameters",
+            "effect",
+            "credential",
+            "blocked",
+            "confirmationRequired",
+            "verifiedOnline"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "meta",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "seek.workspaces.list": {
+    "version": 1,
+    "id": "seek.workspaces.list",
+    "command": "cina seek workspaces list",
+    "stage": "M3",
+    "implementation": "generated",
+    "endpoint": "seek",
+    "source": "MCP /mcp list_workspaces",
+    "credential": "seek-mcp",
+    "effect": "read",
+    "retry": "never",
+    "exportByDefault": false,
+    "featureGates": [
+      "seekMcp"
+    ],
+    "serverFlags": [
+      "MCP_ENABLED"
+    ],
+    "requiredScopes": [
+      "catalog:read"
+    ],
+    "zh": "列出当前连接获准的工作区",
+    "en": "List authorized workspaces",
+    "example": "cina seek workspaces list",
+    "positions": [],
+    "columns": [
+      "workspaceId",
+      "title"
+    ],
+    "preview": [],
+    "sensitive": [
+      "query"
+    ],
+    "query": {
+      "query": "query",
+      "cursor": "cursor"
+    },
+    "timeoutMs": 15000,
+    "ref": "packages/workshop-mcp/src/contracts.ts",
+    "commit": "3c3f68f67d0ad6454e0942eda3e6eddef2195d15",
+    "dryRun": true,
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "cursor": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9]\\d{0,6})$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "successSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "seek.workspaces.list"
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "workspaceId": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "title": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "required": [
+              "workspaceId",
+              "title",
+              "url"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "data",
+        "meta"
+      ],
+      "additionalProperties": false
+    },
+    "dryRunSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "seek.workspaces.list"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": false
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "dryRun": {
+              "type": "boolean",
+              "const": true
+            },
+            "environment": {
+              "type": "string",
+              "enum": [
+                "test",
+                "sandbox",
+                "staging",
+                "production"
+              ]
+            },
+            "origin": {
+              "type": "string"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "summary": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "effect": {
+              "type": "string",
+              "const": "read"
+            },
+            "credential": {
+              "type": "string",
+              "const": "seek-mcp"
+            },
+            "permission": {
+              "type": "string"
+            },
+            "requiredScopes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "blocked": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "seekMcp",
+                  "seekProposals",
+                  "tokenInference",
+                  "shopVisibility",
+                  "shopAdminWrites",
+                  "shopSupplierWrites",
+                  "shopKefuWrites",
+                  "shopKefuLive",
+                  "shopAssignments"
+                ]
+              }
+            },
+            "confirmationRequired": {
+              "type": "boolean"
+            },
+            "impact": {
+              "type": "string"
+            },
+            "verifiedOnline": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "required": [
+            "dryRun",
+            "environment",
+            "origin",
+            "source",
+            "parameters",
+            "effect",
+            "credential",
+            "blocked",
+            "confirmationRequired",
+            "verifiedOnline"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "meta",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

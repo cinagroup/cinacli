@@ -1,0 +1,18 @@
+{
+  "version": "merchant-assigned-whole-express-v1",
+  "order_id": 123,
+  "store_id": 12,
+  "scope_key": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "assignment_operation_id": "8f707b9a-ac73-484d-91ea-913eead29b90",
+  "assignment_ordinal": 1,
+  "assignment_payload_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "expected_assignment_source_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "expected_order_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "payload": {
+    "type": 1,
+    "express_record_type": 1,
+    "delivery_name": "示例快递",
+    "delivery_code": "EXAMPLE",
+    "delivery_id": "SAMPLE0001"
+  }
+}

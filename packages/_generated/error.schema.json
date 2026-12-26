@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "ok": {
+      "type": "boolean",
+      "const": false
+    },
+    "command": {
+      "type": "string"
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "INTERNAL",
+            "INVALID_ARGUMENT",
+            "CONFIG_INVALID",
+            "PROFILE_NOT_FOUND",
+            "AUTH_REQUIRED",
+            "AUTH_EXPIRED",
+            "INTERACTIVE_AUTH_REQUIRED",
+            "PERMISSION_DENIED",
+            "CONFIRMATION_REQUIRED",
+            "NOT_FOUND",
+            "CAPABILITY_UNAVAILABLE",
+            "KEYRING_UNAVAILABLE",
+            "CONFLICT",
+            "STALE_BASE",
+            "BUSINESS_REJECTED",
+            "RATE_LIMITED",
+            "TIMEOUT",
+            "NETWORK",
+            "UPSTREAM",
+            "CONTRACT_MISMATCH",
+            "OUTCOME_UNKNOWN",
+            "PARTIAL_RESULT",
+            "INTERRUPTED"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "retryable"
+      ],
+      "additionalProperties": {}
+    }
+  },
+  "required": [
+    "version",
+    "ok",
+    "command",
+    "error"
+  ],
+  "additionalProperties": false
+}

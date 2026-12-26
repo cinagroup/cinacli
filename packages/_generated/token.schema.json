@@ -1,0 +1,2680 @@
+{
+  "token.admin.models.list": {
+    "version": 1,
+    "id": "token.admin.models.list",
+    "command": "cina token admin models list",
+    "stage": "M2",
+    "implementation": "generated",
+    "endpoint": "tokenAdmin",
+    "source": "GET /api/admin/models",
+    "credential": "token-admin",
+    "effect": "read",
+    "retry": "never",
+    "exportByDefault": false,
+    "permission": "models.read",
+    "zh": "使用管理密钥查询模型状态和路由数量",
+    "en": "Inspect model status and route counts with an admin key",
+    "example": "cina token admin models list",
+    "positions": [],
+    "columns": [
+      "id",
+      "display_name",
+      "vendor",
+      "routes_count",
+      "active_routes_count",
+      "retired_at"
+    ],
+    "preview": [],
+    "sensitive": [],
+    "query": {},
+    "timeoutMs": 15000,
+    "ref": "packages/admin/lib/routes/admin/models.ts",
+    "commit": "943f12a3c767675dc22559d39eb92c7c31225aeb",
+    "dryRun": true,
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "successSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "token.admin.models.list"
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "display_name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "vendor": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "routes_count": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "active_routes_count": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "retired_at": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "display_name",
+              "vendor",
+              "routes_count",
+              "active_routes_count",
+              "retired_at"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "data",
+        "meta"
+      ],
+      "additionalProperties": false
+    },
+    "dryRunSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "token.admin.models.list"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": false
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "dryRun": {
+              "type": "boolean",
+              "const": true
+            },
+            "environment": {
+              "type": "string",
+              "enum": [
+                "test",
+                "sandbox",
+                "staging",
+                "production"
+              ]
+            },
+            "origin": {
+              "type": "string"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "summary": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "effect": {
+              "type": "string",
+              "const": "read"
+            },
+            "credential": {
+              "type": "string",
+              "const": "token-admin"
+            },
+            "permission": {
+              "type": "string"
+            },
+            "requiredScopes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "blocked": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "seekMcp",
+                  "seekProposals",
+                  "tokenInference",
+                  "shopVisibility",
+                  "shopAdminWrites",
+                  "shopSupplierWrites",
+                  "shopKefuWrites",
+                  "shopKefuLive",
+                  "shopAssignments"
+                ]
+              }
+            },
+            "confirmationRequired": {
+              "type": "boolean"
+            },
+            "impact": {
+              "type": "string"
+            },
+            "verifiedOnline": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "required": [
+            "dryRun",
+            "environment",
+            "origin",
+            "source",
+            "parameters",
+            "effect",
+            "credential",
+            "blocked",
+            "confirmationRequired",
+            "verifiedOnline"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "meta",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "token.catalog.get": {
+    "version": 1,
+    "id": "token.catalog.get",
+    "command": "cina token catalog get",
+    "stage": "M1",
+    "implementation": "generated",
+    "endpoint": "tokenProxy",
+    "source": "GET /catalog/models/{vendor}/{slug}",
+    "credential": "none",
+    "effect": "read",
+    "retry": "bounded-read",
+    "exportByDefault": true,
+    "zh": "按供应商和 slug 获取公开模型详情",
+    "en": "Get a public model by vendor and slug",
+    "example": "cina token catalog get example demo-model",
+    "positions": [
+      "vendor",
+      "slug"
+    ],
+    "columns": [
+      "id",
+      "vendor",
+      "slug",
+      "context_window",
+      "max_tokens"
+    ],
+    "preview": [
+      "vendor",
+      "slug"
+    ],
+    "sensitive": [],
+    "query": {},
+    "timeoutMs": 15000,
+    "ref": "packages/proxy/src/routes/catalog.ts",
+    "commit": "943f12a3c767675dc22559d39eb92c7c31225aeb",
+    "dryRun": true,
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "vendor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^(?!\\.{1,2}$)[\\p{L}\\p{N}._:~-]+$"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "allOf": [
+            {
+              "pattern": "^(?!\\.{1,2}$)[\\p{L}\\p{N}._:~-]+$"
+            },
+            {
+              "pattern": "^[A-Za-z0-9._:~-]+$"
+            }
+          ]
+        }
+      },
+      "required": [
+        "vendor",
+        "slug"
+      ],
+      "additionalProperties": false
+    },
+    "successSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "token.catalog.get"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "slug": {
+              "type": "string",
+              "minLength": 1
+            },
+            "vendor": {
+              "type": "string"
+            },
+            "display_name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "protocols": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "route_groups": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "inbound": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "protocol": {
+                    "type": "string"
+                  },
+                  "operation": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "protocol",
+                  "operation"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "context_window": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "max_tokens": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "recommended_protocol": {
+              "type": "string"
+            },
+            "input_modalities": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "output_modalities": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "pricing_profile": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "tiers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "upto": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "input_price": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "output_price": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "cache_read_price": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "cache_write_price": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "upto",
+                          "input_price",
+                          "output_price"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "image_billing_mode": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "audio_billing_mode": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "image": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "price_per_image": {
+                              "type": "number"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "audio": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "price_per_second": {
+                              "type": "number"
+                            },
+                            "price_per_character": {
+                              "type": "number"
+                            },
+                            "minimum_seconds": {
+                              "type": "number"
+                            },
+                            "minimum_characters": {
+                              "type": "number"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tiers"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "regions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "id",
+            "slug",
+            "vendor",
+            "display_name",
+            "protocols",
+            "route_groups",
+            "inbound",
+            "context_window",
+            "max_tokens"
+          ],
+          "additionalProperties": false
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "data",
+        "meta"
+      ],
+      "additionalProperties": false
+    },
+    "dryRunSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "token.catalog.get"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": false
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "dryRun": {
+              "type": "boolean",
+              "const": true
+            },
+            "environment": {
+              "type": "string",
+              "enum": [
+                "test",
+                "sandbox",
+                "staging",
+                "production"
+              ]
+            },
+            "origin": {
+              "type": "string"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "enum": [
+                  "vendor",
+                  "slug"
+                ]
+              },
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              }
+            },
+            "summary": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "effect": {
+              "type": "string",
+              "const": "read"
+            },
+            "credential": {
+              "type": "string",
+              "const": "none"
+            },
+            "permission": {
+              "type": "string"
+            },
+            "requiredScopes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "blocked": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "seekMcp",
+                  "seekProposals",
+                  "tokenInference",
+                  "shopVisibility",
+                  "shopAdminWrites",
+                  "shopSupplierWrites",
+                  "shopKefuWrites",
+                  "shopKefuLive",
+                  "shopAssignments"
+                ]
+              }
+            },
+            "confirmationRequired": {
+              "type": "boolean"
+            },
+            "impact": {
+              "type": "string"
+            },
+            "verifiedOnline": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "required": [
+            "dryRun",
+            "environment",
+            "origin",
+            "source",
+            "parameters",
+            "effect",
+            "credential",
+            "blocked",
+            "confirmationRequired",
+            "verifiedOnline"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "meta",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "token.catalog.list": {
+    "version": 1,
+    "id": "token.catalog.list",
+    "command": "cina token catalog list",
+    "stage": "M1",
+    "implementation": "generated",
+    "endpoint": "tokenProxy",
+    "source": "GET /catalog/models",
+    "credential": "none",
+    "effect": "read",
+    "retry": "bounded-read",
+    "exportByDefault": true,
+    "zh": "查询公开模型目录、能力和价格",
+    "en": "List public models, capabilities and prices",
+    "example": "cina token catalog list --route-groups default,free",
+    "positions": [],
+    "columns": [
+      "id",
+      "vendor",
+      "slug",
+      "context_window"
+    ],
+    "preview": [],
+    "sensitive": [],
+    "query": {
+      "route-groups": "route_groups"
+    },
+    "timeoutMs": 15000,
+    "ref": "packages/proxy/src/routes/catalog.ts",
+    "commit": "943f12a3c767675dc22559d39eb92c7c31225aeb",
+    "dryRun": true,
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "route-groups": {
+          "type": "string",
+          "maxLength": 512,
+          "pattern": "^[a-zA-Z0-9._-]+(?:,[a-zA-Z0-9._-]+)*$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "successSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "token.catalog.list"
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "slug": {
+                "type": "string",
+                "minLength": 1
+              },
+              "vendor": {
+                "type": "string"
+              },
+              "display_name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "protocols": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "route_groups": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "inbound": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "protocol": {
+                      "type": "string"
+                    },
+                    "operation": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "protocol",
+                    "operation"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "context_window": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "max_tokens": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "recommended_protocol": {
+                "type": "string"
+              },
+              "input_modalities": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "output_modalities": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "pricing_profile": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "tiers": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "upto": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "input_price": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "output_price": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "cache_read_price": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "cache_write_price": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "upto",
+                            "input_price",
+                            "output_price"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "image_billing_mode": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "audio_billing_mode": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "image": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "price_per_image": {
+                                "type": "number"
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "audio": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "price_per_second": {
+                                "type": "number"
+                              },
+                              "price_per_character": {
+                                "type": "number"
+                              },
+                              "minimum_seconds": {
+                                "type": "number"
+                              },
+                              "minimum_characters": {
+                                "type": "number"
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "tiers"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "regions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "slug",
+              "vendor",
+              "display_name",
+              "protocols",
+              "route_groups",
+              "inbound",
+              "context_window",
+              "max_tokens"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "data",
+        "meta"
+      ],
+      "additionalProperties": false
+    },
+    "dryRunSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "token.catalog.list"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": false
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "dryRun": {
+              "type": "boolean",
+              "const": true
+            },
+            "environment": {
+              "type": "string",
+              "enum": [
+                "test",
+                "sandbox",
+                "staging",
+                "production"
+              ]
+            },
+            "origin": {
+              "type": "string"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "summary": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "effect": {
+              "type": "string",
+              "const": "read"
+            },
+            "credential": {
+              "type": "string",
+              "const": "none"
+            },
+            "permission": {
+              "type": "string"
+            },
+            "requiredScopes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "blocked": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "seekMcp",
+                  "seekProposals",
+                  "tokenInference",
+                  "shopVisibility",
+                  "shopAdminWrites",
+                  "shopSupplierWrites",
+                  "shopKefuWrites",
+                  "shopKefuLive",
+                  "shopAssignments"
+                ]
+              }
+            },
+            "confirmationRequired": {
+              "type": "boolean"
+            },
+            "impact": {
+              "type": "string"
+            },
+            "verifiedOnline": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "required": [
+            "dryRun",
+            "environment",
+            "origin",
+            "source",
+            "parameters",
+            "effect",
+            "credential",
+            "blocked",
+            "confirmationRequired",
+            "verifiedOnline"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "meta",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "token.chat": {
+    "version": 1,
+    "id": "token.chat",
+    "command": "cina token chat",
+    "stage": "M4",
+    "implementation": "manual",
+    "endpoint": "tokenProxy",
+    "source": [
+      "GET /v1/models",
+      "POST /v1/chat/completions"
+    ],
+    "credential": "token-user",
+    "effect": "billable",
+    "retry": "never",
+    "exportByDefault": false,
+    "featureGates": [
+      "tokenInference"
+    ],
+    "confirmationRequired": true,
+    "zh": "发送一条可能计费的模型推理请求",
+    "en": "Send one potentially billable chat request",
+    "example": "cina token chat --model example/chat --input - --max-tokens 128 --profile sandbox --dry-run",
+    "positions": [],
+    "preview": [
+      "model",
+      "max-tokens",
+      "stream",
+      "route-groups"
+    ],
+    "sensitive": [
+      "input"
+    ],
+    "query": {},
+    "timeoutMs": 120000,
+    "ref": "packages/proxy/src/routes/v1/chat.ts",
+    "commit": "943f12a3c767675dc22559d39eb92c7c31225aeb",
+    "dryRun": true,
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:~/-]*$"
+        },
+        "input": {
+          "type": "string",
+          "minLength": 1
+        },
+        "max-tokens": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        "stream": {
+          "default": false,
+          "type": "boolean"
+        },
+        "route-groups": {
+          "type": "string",
+          "maxLength": 512,
+          "pattern": "^[a-zA-Z0-9._-]+(?:,[a-zA-Z0-9._-]+)*$"
+        }
+      },
+      "required": [
+        "model",
+        "input",
+        "max-tokens"
+      ],
+      "additionalProperties": false
+    },
+    "successSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "token.chat"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "model": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:~/-]*$"
+            },
+            "text": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "usage": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "prompt_tokens": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "completion_tokens": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "total_tokens": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "prompt_tokens",
+                    "completion_tokens",
+                    "total_tokens"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "model",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "data",
+        "meta"
+      ],
+      "additionalProperties": false
+    },
+    "dryRunSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "token.chat"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": false
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "dryRun": {
+              "type": "boolean",
+              "const": true
+            },
+            "environment": {
+              "type": "string",
+              "enum": [
+                "test",
+                "sandbox",
+                "staging",
+                "production"
+              ]
+            },
+            "origin": {
+              "type": "string"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "enum": [
+                  "model",
+                  "max-tokens",
+                  "stream",
+                  "route-groups"
+                ]
+              },
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              }
+            },
+            "summary": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "effect": {
+              "type": "string",
+              "const": "billable"
+            },
+            "credential": {
+              "type": "string",
+              "const": "token-user"
+            },
+            "permission": {
+              "type": "string"
+            },
+            "requiredScopes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "blocked": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "seekMcp",
+                  "seekProposals",
+                  "tokenInference",
+                  "shopVisibility",
+                  "shopAdminWrites",
+                  "shopSupplierWrites",
+                  "shopKefuWrites",
+                  "shopKefuLive",
+                  "shopAssignments"
+                ]
+              }
+            },
+            "confirmationRequired": {
+              "type": "boolean"
+            },
+            "impact": {
+              "type": "string"
+            },
+            "verifiedOnline": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "required": [
+            "dryRun",
+            "environment",
+            "origin",
+            "source",
+            "parameters",
+            "effect",
+            "credential",
+            "blocked",
+            "confirmationRequired",
+            "verifiedOnline"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "meta",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "streamSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "number",
+              "const": 1
+            },
+            "command": {
+              "type": "string",
+              "const": "token.chat"
+            },
+            "seq": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "type": {
+              "type": "string",
+              "const": "start"
+            },
+            "model": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:~/-]*$"
+            }
+          },
+          "required": [
+            "version",
+            "command",
+            "seq",
+            "type",
+            "model"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "number",
+              "const": 1
+            },
+            "command": {
+              "type": "string",
+              "const": "token.chat"
+            },
+            "seq": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "type": {
+              "type": "string",
+              "const": "delta"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "version",
+            "command",
+            "seq",
+            "type",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "number",
+              "const": 1
+            },
+            "command": {
+              "type": "string",
+              "const": "token.chat"
+            },
+            "seq": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "type": {
+              "type": "string",
+              "const": "done"
+            },
+            "usage": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "prompt_tokens": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "completion_tokens": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "total_tokens": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "prompt_tokens",
+                    "completion_tokens",
+                    "total_tokens"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "version",
+            "command",
+            "seq",
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "number",
+              "const": 1
+            },
+            "command": {
+              "type": "string",
+              "const": "token.chat"
+            },
+            "seq": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "type": {
+              "type": "string",
+              "const": "error"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "retryable": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "retryable"
+              ],
+              "additionalProperties": {}
+            }
+          },
+          "required": [
+            "version",
+            "command",
+            "seq",
+            "type",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "token.me": {
+    "version": 1,
+    "id": "token.me",
+    "command": "cina token me",
+    "stage": "M2",
+    "implementation": "generated",
+    "endpoint": "tokenProxy",
+    "source": "GET /v1/me",
+    "credential": "token-user",
+    "effect": "read",
+    "retry": "bounded-read",
+    "exportByDefault": false,
+    "zh": "查看工作区预算、钱包余额和剩余额度",
+    "en": "Show workspace budget and wallet balance",
+    "example": "cina token me",
+    "positions": [],
+    "columns": [
+      "workspace_id",
+      "budget_max",
+      "budget_spent",
+      "total_remaining",
+      "billing_currency"
+    ],
+    "preview": [],
+    "sensitive": [],
+    "query": {},
+    "timeoutMs": 15000,
+    "ref": "packages/proxy/src/routes/v1/me.ts",
+    "commit": "943f12a3c767675dc22559d39eb92c7c31225aeb",
+    "dryRun": true,
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "successSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "token.me"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "workspace_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "budget_max": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "budget_spent": {
+              "type": "number"
+            },
+            "wallet_balance": {
+              "type": "number"
+            },
+            "total_remaining": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "budget_period": {
+              "type": "string"
+            },
+            "budget_reset_at": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "billing_currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            }
+          },
+          "required": [
+            "workspace_id",
+            "budget_max",
+            "budget_spent",
+            "wallet_balance",
+            "total_remaining",
+            "budget_period",
+            "budget_reset_at",
+            "billing_currency"
+          ],
+          "additionalProperties": false
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "data",
+        "meta"
+      ],
+      "additionalProperties": false
+    },
+    "dryRunSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "token.me"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": false
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "dryRun": {
+              "type": "boolean",
+              "const": true
+            },
+            "environment": {
+              "type": "string",
+              "enum": [
+                "test",
+                "sandbox",
+                "staging",
+                "production"
+              ]
+            },
+            "origin": {
+              "type": "string"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "summary": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "effect": {
+              "type": "string",
+              "const": "read"
+            },
+            "credential": {
+              "type": "string",
+              "const": "token-user"
+            },
+            "permission": {
+              "type": "string"
+            },
+            "requiredScopes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "blocked": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "seekMcp",
+                  "seekProposals",
+                  "tokenInference",
+                  "shopVisibility",
+                  "shopAdminWrites",
+                  "shopSupplierWrites",
+                  "shopKefuWrites",
+                  "shopKefuLive",
+                  "shopAssignments"
+                ]
+              }
+            },
+            "confirmationRequired": {
+              "type": "boolean"
+            },
+            "impact": {
+              "type": "string"
+            },
+            "verifiedOnline": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "required": [
+            "dryRun",
+            "environment",
+            "origin",
+            "source",
+            "parameters",
+            "effect",
+            "credential",
+            "blocked",
+            "confirmationRequired",
+            "verifiedOnline"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "meta",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "token.models.list": {
+    "version": 1,
+    "id": "token.models.list",
+    "command": "cina token models list",
+    "stage": "M2",
+    "implementation": "generated",
+    "endpoint": "tokenProxy",
+    "source": "GET /v1/models",
+    "credential": "token-user",
+    "effect": "read",
+    "retry": "bounded-read",
+    "exportByDefault": false,
+    "zh": "查看用户可见模型和入口，默认 LLM 及 default,free 分组",
+    "en": "List available models and protocols, default LLM and default,free groups",
+    "example": "cina token models list --kind all",
+    "positions": [],
+    "columns": [
+      "id"
+    ],
+    "preview": [],
+    "sensitive": [],
+    "query": {
+      "kind": "kind",
+      "route-groups": "route_groups",
+      "region": "region"
+    },
+    "timeoutMs": 15000,
+    "ref": "packages/proxy/src/routes/v1/models.ts",
+    "commit": "943f12a3c767675dc22559d39eb92c7c31225aeb",
+    "dryRun": true,
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "llm",
+            "all",
+            "embedding",
+            "image",
+            "audio"
+          ]
+        },
+        "route-groups": {
+          "type": "string",
+          "maxLength": 512,
+          "pattern": "^[a-zA-Z0-9._-]+(?:,[a-zA-Z0-9._-]+)*$"
+        },
+        "region": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "successSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "token.models.list"
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "object": {
+                "type": "string",
+                "const": "model"
+              },
+              "model_info": {
+                "type": "object",
+                "properties": {
+                  "vendor": {
+                    "type": "string"
+                  },
+                  "display_name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "route_groups": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "inbound": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "protocol": {
+                          "type": "string"
+                        },
+                        "operation": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "protocol",
+                        "operation"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "context_window": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "max_tokens": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "regions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "input_modalities": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "output_modalities": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "vendor",
+                  "display_name",
+                  "route_groups",
+                  "inbound",
+                  "context_window",
+                  "max_tokens"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "object",
+              "model_info"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "data",
+        "meta"
+      ],
+      "additionalProperties": false
+    },
+    "dryRunSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "token.models.list"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": false
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "dryRun": {
+              "type": "boolean",
+              "const": true
+            },
+            "environment": {
+              "type": "string",
+              "enum": [
+                "test",
+                "sandbox",
+                "staging",
+                "production"
+              ]
+            },
+            "origin": {
+              "type": "string"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "summary": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "effect": {
+              "type": "string",
+              "const": "read"
+            },
+            "credential": {
+              "type": "string",
+              "const": "token-user"
+            },
+            "permission": {
+              "type": "string"
+            },
+            "requiredScopes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "blocked": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "seekMcp",
+                  "seekProposals",
+                  "tokenInference",
+                  "shopVisibility",
+                  "shopAdminWrites",
+                  "shopSupplierWrites",
+                  "shopKefuWrites",
+                  "shopKefuLive",
+                  "shopAssignments"
+                ]
+              }
+            },
+            "confirmationRequired": {
+              "type": "boolean"
+            },
+            "impact": {
+              "type": "string"
+            },
+            "verifiedOnline": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "required": [
+            "dryRun",
+            "environment",
+            "origin",
+            "source",
+            "parameters",
+            "effect",
+            "credential",
+            "blocked",
+            "confirmationRequired",
+            "verifiedOnline"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "meta",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "token.providers.list": {
+    "version": 1,
+    "id": "token.providers.list",
+    "command": "cina token providers list",
+    "stage": "M1",
+    "implementation": "generated",
+    "endpoint": "tokenProxy",
+    "source": "GET /catalog/providers",
+    "credential": "none",
+    "effect": "read",
+    "retry": "bounded-read",
+    "exportByDefault": true,
+    "zh": "查看公开模型供应商及模型数量",
+    "en": "List public providers and model counts",
+    "example": "cina token providers list",
+    "positions": [],
+    "columns": [
+      "id",
+      "display_name",
+      "model_count"
+    ],
+    "preview": [],
+    "sensitive": [],
+    "query": {},
+    "timeoutMs": 15000,
+    "ref": "packages/proxy/src/routes/catalog.ts",
+    "commit": "943f12a3c767675dc22559d39eb92c7c31225aeb",
+    "dryRun": true,
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "successSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "token.providers.list"
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "display_name": {
+                "type": "string"
+              },
+              "model_count": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "protocols": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "route_groups": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "input_modalities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "output_modalities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "latest_released_at": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "display_name",
+              "model_count",
+              "protocols",
+              "route_groups"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "data",
+        "meta"
+      ],
+      "additionalProperties": false
+    },
+    "dryRunSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1
+        },
+        "ok": {
+          "type": "boolean",
+          "const": true
+        },
+        "command": {
+          "type": "string",
+          "const": "token.providers.list"
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "profile"
+          ],
+          "additionalProperties": false
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "dryRun": {
+              "type": "boolean",
+              "const": true
+            },
+            "environment": {
+              "type": "string",
+              "enum": [
+                "test",
+                "sandbox",
+                "staging",
+                "production"
+              ]
+            },
+            "origin": {
+              "type": "string"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "summary": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "effect": {
+              "type": "string",
+              "const": "read"
+            },
+            "credential": {
+              "type": "string",
+              "const": "none"
+            },
+            "permission": {
+              "type": "string"
+            },
+            "requiredScopes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "blocked": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "seekMcp",
+                  "seekProposals",
+                  "tokenInference",
+                  "shopVisibility",
+                  "shopAdminWrites",
+                  "shopSupplierWrites",
+                  "shopKefuWrites",
+                  "shopKefuLive",
+                  "shopAssignments"
+                ]
+              }
+            },
+            "confirmationRequired": {
+              "type": "boolean"
+            },
+            "impact": {
+              "type": "string"
+            },
+            "verifiedOnline": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "required": [
+            "dryRun",
+            "environment",
+            "origin",
+            "source",
+            "parameters",
+            "effect",
+            "credential",
+            "blocked",
+            "confirmationRequired",
+            "verifiedOnline"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "ok",
+        "command",
+        "meta",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

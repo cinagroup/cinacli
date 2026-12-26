@@ -1,0 +1,6 @@
+{
+  "extends":"./tsconfig.json",
+  "compilerOptions":{"rootDir":"packages","outDir":"dist"},
+  "include":["packages/**/*.ts","packages/_generated/*.json"],
+  "exclude":["packages/generator"]
+}
